@@ -12,11 +12,11 @@
 
 | 问题 | 结论 | 证据 |
 |---|---|---|
-| iOS 基础控件齐了吗 | **多批缺口已补齐，仍未 100% 对齐 miuix** | 已新增 `RangeSliderPreference`、`ScrollBar`、`SnackbarHost`、`RichTooltipBox`、`TopAppBar`/`SmallTopAppBar`、`CascadingListPopup`、`ContentUnavailableView`、`FloatingNavigationBar`、`TabRowStyle.Contoured`；仍缺完整导航运行时、blur/material 原语、squircle 等 |
+| iOS 基础控件齐了吗 | **多批缺口已补齐，仍未 100% 对齐 miuix** | 已新增 `RangeSliderPreference`、`ScrollBar`、`SnackbarHost`、`RichTooltipBox`、`TopAppBar`/`SmallTopAppBar`、`CascadingListPopup`、`ContentUnavailableView`、`FloatingNavigationBar`、`TabRowStyle.Contoured`、轻量导航运行时 `NavDisplay`/`NavController`/`NavBackStack`；仍缺预测返回、blur/material 原语、squircle 等 |
 | iOS 组件做对了吗 | **架构方向对，当前扫描口径内规范债已清完** | 8/8 Preference 参数顺序、Toggle 触觉、颜色/形状/尺寸令牌已对齐；`ComponentStyles` 74 个令牌、`Colors` 28 个语义色；仅剩规则允许例外；`borderWidth`/`shadow`/`widthIn`/默认宽度未纳入本轮口径 |
-| Oink 组件怎么样 | **槽位覆盖完整，实现策略仍偏离约定** | `OinkOverrides.kt:75-99` 覆盖全部 19 个槽；但 109 个公开 Composable 中组件层仍只有 `OinkButton`/`OinkIconButton` 是薄委托，其余大量自绘/自建状态机 |
+| Oink 组件怎么样 | **槽位覆盖完整，实现策略仍偏离约定** | `OinkOverrides.kt:75-99` 覆盖全部 19 个槽；但 109 个公开 Composable 中组件层仍只有 `OinkButton`/`OinkIconButton`/`OinkEmptyState` 是薄委托，其余大量自绘/自建状态机 |
 | 能编译吗 | **能，0 warning** | JVM 三模块与 iOS arm64 两模块均 BUILD SUCCESSFUL；原 `OinkAvatar.kt:189`、`OinkNav.kt:89` 警告已修 |
-| 测试够吗 | **基线已扩，仍不够** | `applewidgets-ui` 有 `commonTest/SnackbarHostStateTest.kt`（4）+ `AppBarScrollBehaviorTest.kt`（3），共 7 个测试，`jvmTest` 通过；`oink/src` 仍 0 测试，`shared` 5 个占位测试；miuix 库模块约 100 个测试文件 |
+| 测试够吗 | **基线已扩，仍不够** | `applewidgets-ui` 4 个 `commonTest` 文件共 24 个测试（含导航栈/控制器），`jvmTest` 通过；`oink/src` 仍 0 测试，`shared` 5 个占位测试；miuix 库模块约 100 个测试文件 |
 
 一句话判断：**控件缺口与规范债已清完，测试基线已建立；剩余重点转向 Oink 薄委托收敛、测试扩面与 P2 大工程。**
 
@@ -36,9 +36,9 @@
 | `miuix-glass` | 玻璃化控件族 | 部分对应 `applewidgets-ui/liquid`（`LiquidGlass*`） |
 | `miuix-squircle` | 超椭圆圆角 + SDF 烘焙 | 对应 `shape/ContinuousCorner.kt` 与 `oink/theme/OinkShape.kt`，但只是近似，无 SDF |
 | `miuix-icons-symbol` | 可变字体符号图标 | 缺失 |
-| `miuix-nav` | 自研导航运行时 + 预测返回 + 展开转场 | 仅有 `layout/NavigationStack.kt` 的轻量控制器 |
+| `miuix-nav` | 自研导航运行时 + 预测返回 + 展开转场 | 已有 `nav/` 轻量运行时（`NavEntry`/`NavBackStack`/`NavController`/`NavDisplay`）；预测返回与展开转场未做 |
 | `miuix-window` | Desktop 窗口/标题栏系统能力（desktop only） | 仅有 `macos/TitleBar.kt` UI 封装，无窗口能力 |
-| `example/*`、`docs:demo` | Gallery / 单控件演示 | 对应 `shared/App.kt` + `component/*Section.kt`（37 个 Section） |
+| `example/*`、`docs:demo` | Gallery / 单控件演示 | 对应 `shared/App.kt` + `component/*Section.kt`（51 个 Section） |
 
 ### 1.2 miuix 的关键实现模式（本项目应逐条对齐）
 
@@ -49,7 +49,7 @@
 | 行原语 + Preference | `miuix-ui/.../basic/Component.kt:41-61`；`miuix-preference/.../SwitchPreference.kt:44-80` | `basic/BasicComponent.kt`；`preference/` 8/8 基于它 | [通过] 分层对齐 |
 | 动效集中管理 | `miuix-ui/.../anim/MiuixEasing.kt:19-26`；`miuix-glass/.../GlassMotion.kt:18-69` | `theme/Motion.kt`；`OinkMotion` 转发 | [通过] 能力层对齐 |
 | 平台能力探测 + 降级 | `miuix-squircle/.../LocalSquircleEnabled.kt:12-27`；`DynamicColors.kt:8-9` | `platform/Capabilities.kt`、`Haptics.kt`、`SafeInsets.kt`、`PlatformOverlay.kt` | [通过] commonMain 无平台专有 API |
-| Gallery 单一注册表 | `docs/demo/.../Demo.kt:40-114` 约 72 项 | `shared/App.kt` 注册 37 个 Section | [部分] 数量与粒度不足 |
+| Gallery 单一注册表 | `docs/demo/.../Demo.kt:40-114` 约 72 项 | `shared/App.kt` 注册 51 个 Section | [部分] 数量与粒度不足 |
 | 测试体系 | commonTest 约 22 + desktopTest 约 80 | 库模块 0 个测试 | [缺失] |
 
 ---
@@ -133,11 +133,12 @@
 | `liquid` | `LiquidGlass`、`LiquidGlassScene`、`LiquidGlassButton`/`IconButton`/`Toolbar`/`NavigationBar`/`Chip`、`LiquidGlassCard`/`Pill`/`Scrim` | `LocalLiquidBackdrop` + `backdrop` 依赖 + 半透明降级 |
 | `shape` | `continuousCornerShape`/`rememberContinuousCornerShape` | `LocalContinuousCornerEnabled`，不可用回退普通圆角 |
 | `platform` | `AppleCapabilities`、`AppleSystemBridge`、`performToggleHaptic`、`safeStatusBarsPadding`/`safeNavigationBarsPadding` | `expect/actual` + 能力开关，false 时降级 |
-| `theme` | `AppleWidgetsTheme`、`Colors`、`TextStyles`、`ComponentStyles`、`Motion`、`ThemeController` | 单入口注入 5 个 Local；`ComponentStyles.kt:18-28` 集中形状/尺寸 |
+| `nav` | `NavEntry`/`NavBackStack`/`NavController`/`NavDisplay`/`rememberNavController` | 轻量导航运行时；`@Stable` 状态机 + `AnimatedContent` 页面切换，`clear()` 回到起始页且栈底保留，17 个纯逻辑测试 |
+| `theme` | `AppleWidgetsTheme`、`Colors`、`TextStyles`、`ComponentStyles`、`Motion`、`ThemeController` | 单入口注入 5 个 Local；`ComponentStyles.kt` 集中形状/尺寸 |
 
 ### 2.7 Gallery（`shared`）
 
-`shared/src/commonMain/kotlin/zhiqiu/app/component/` 下 37 个 Section，`App.kt` 按“顺序对齐 miuix MainPage”注册；桌面入口 `desktopApp/src/main/kotlin/zhiqiu/app/main.kt:6-11`，Oink 独立展示页 `shared/.../oink/OinkShowcase.kt:48-112`。
+`shared/src/commonMain/kotlin/zhiqiu/app/component/` 下 51 个 Section，`App.kt` 按“顺序对齐 miuix MainPage”注册；桌面入口 `desktopApp/src/main/kotlin/zhiqiu/app/main.kt:6-11`，Oink 独立展示页 `shared/.../oink/OinkShowcase.kt:48-112`。
 
 ---
 
@@ -166,7 +167,7 @@
 
 | 包 | 组件 | 实现方式 |
 |---|---|---|
-| `basic` | `OinkButton`/`OinkIconButton`、`OinkSwitch`、`OinkCard`/`OinkGroup`/`OinkGroupTitle`/`OinkRow`/`OinkRowDivider`、`OinkBadge`/`OinkTag`/`OinkChip`、`OinkProgress`/`OinkRing`、`OinkSpinner`/`OinkDots`/`OinkTail`、`OinkRadio`/`OinkRadioLabel`、`OinkCheckbox`/`OinkCheckboxLabel`、`OinkSlider`、`OinkSegmented`、`OinkTabs`、`OinkAccordionItem`、`OinkVerticalScrollbar`、`OinkAlert`/`OinkEmptyState`/`OinkSkeleton`/`OinkKbd`、`OinkLogo`、`OinkText`/`OinkIcon` | `OinkButton`/`OinkIconButton` 为**薄委托**（`OinkButton.kt:24,50` 调 `AppleButton`）；其余为**自绘 + 自建动画/状态**（例：`OinkSwitch.kt:71-124`） |
+| `basic` | `OinkButton`/`OinkIconButton`、`OinkSwitch`、`OinkCard`/`OinkGroup`/`OinkGroupTitle`/`OinkRow`/`OinkRowDivider`、`OinkBadge`/`OinkTag`/`OinkChip`、`OinkProgress`/`OinkRing`、`OinkSpinner`/`OinkDots`/`OinkTail`、`OinkRadio`/`OinkRadioLabel`、`OinkCheckbox`/`OinkCheckboxLabel`、`OinkSlider`、`OinkSegmented`、`OinkTabs`、`OinkAccordionItem`、`OinkVerticalScrollbar`、`OinkAlert`/`OinkEmptyState`/`OinkSkeleton`/`OinkKbd`、`OinkLogo`、`OinkText`/`OinkIcon` | `OinkButton`/`OinkIconButton`/`OinkEmptyState` 为**薄委托**（分别调 `AppleButton`、`ContentUnavailableView`）；其余为**自绘 + 自建动画/状态**（例：`OinkSwitch.kt:71-124`） |
 | `form` | `OinkTextarea`、`OinkNumberInput`、`OinkPinInput`、`OinkField`、`OinkOptionCard`、`OinkHotkey`、`OinkFileDrop`、`OinkTextField`、`OinkSearchInput`、`OinkCalendar`、`OinkDatePicker`、`OinkSelect`、`OinkMultiSelect`、`OinkCombobox`、`OinkColorSwatches`、`OinkColorPicker`、`OinkStepper` | 自实现；`OinkSelect`/`OinkSelectExtra` 用 `PlatformAnchoredPopup` 做能力降级 |
 | `data` | `OinkAvatar`/`OinkAvatarGroup`/`OinkRating`、`OinkImage`、`OinkTable`、`OinkStat`、`OinkCount`、`OinkDescriptionList`、`OinkTimeline`、`OinkTree`、`OinkCode`、`OinkReaction` | 自绘 + 动画 |
 | `layout` | `OinkStack`/`OinkInline`/`OinkGrid`/`OinkDivider`/`OinkScrollArea`/`OinkPageHeader`/`OinkSection`/`OinkToolbar`/`OinkAppShell`/`OinkNav`/`OinkTabBar`/`OinkSplitPane` | 自实现布局，`OinkSplitPane` 自建拖拽状态 |
@@ -180,7 +181,7 @@
 
 `AGENTS.md:104-112` 要求：**能力在组件库，皮肤只调色；同名组件薄委托，不重复实现动画与状态机**。实际情况：
 
-- [通过] `OinkButton`/`OinkIconButton` 薄委托，复用 `ButtonStyle`/`ButtonState`/`ButtonStateGlyphs`。
+- [通过] `OinkButton`/`OinkIconButton` 薄委托，复用 `ButtonStyle`/`ButtonState`/`ButtonStateGlyphs`；`OinkEmptyState` 已改为委托 `ContentUnavailableView`，仅保留 Oink 图标托底。
 - [通过] `OinkMotion` 转发 apple `Motion`。
 - [通过] 19 个槽全部覆盖，主页组件名不变。
 - [偏差] `OinkToast.kt:100-141` 自建 `OinkToastState`（3 个 `mutableStateOf` + `delay(3000L)` + `AnimatedVisibility`），而 apple `Toast.kt:67-81` 已有另一套 `ToastHost`（`delay(1800L)`）。
@@ -217,7 +218,7 @@
 | [已完成] `RichTooltipBox` | `miuix-ui` | 已在 `Tooltip.kt` 增加富文本气泡 + Gallery Section |
 | [已完成] `TopAppBar`/`SmallTopAppBar` + `AppBarScrollBehavior`、`FloatingNavigationBar`、`TabRowStyle.Contoured` | `miuix-ui` | 已按 iOS 语义裁剪补齐；`MiuixScrollBehavior` 完整滚动联动仍属 P2 |
 | `OverlayCascadingListPopup`/`WindowCascadingListPopup` | `miuix-ui`/`preference` | 现有 `IconCascadingDropdownMenu` 只覆盖图标下拉，列表级联待补 |
-| 完整导航运行时（`NavDisplay`/`NavController`/`NavBackStack`/`NavEntry`/`NavPredictiveBackDriver`/`NavExpandTransition`） | `miuix-nav` | 大工程，建议单独立项；当前 `NavigationStack.kt` 只是轻量控制器 |
+| [部分] 导航运行时：`NavDisplay`/`NavController`/`NavBackStack`/`NavEntry` 已做；`NavPredictiveBackDriver`/`NavExpandTransition` 未做 | `miuix-nav` | 轻量运行时已落地并有 17 个测试；预测返回/展开转场仍属 P2 |
 | `Backdrop`/`BackdropEffects`/`LayerBackdrop`/`ProgressiveBlur` 等原语 | `miuix-blur` | 当前依赖库 + `LiquidGlassScene` 只覆盖视觉，原语层缺失 |
 | `GlassMaterials`/`GlassStyles`/`EdgeStroke`/`RuntimeShader`/`TiltLight` | `miuix-material` | 建议先补形状/材质令牌，再谈 Shader |
 | `VariableSymbol`/`VariableSymbolPainter` | `miuix-icons-symbol` | 缺失，按需引入 |
@@ -248,10 +249,10 @@
 | 正确设置 `Role` | [部分] | `Switch.kt:62` 为 `Role.Switch`，Preference 传 `Role.Switch`；其他 Toggle 需逐个核对 |
 | 浮层能力降级 | [通过] | `PlatformOverlay.kt:21-69`，Alert/Sheet/ActionSheet/ProgressDialog/ListPopup/DropdownMenu 均走封装 |
 | 平台专有 API 走能力层 | [通过] | commonMain 搜索 `android.*`/`UIKit`/`AppKit`/`AWT` 为 0；`AppleCapabilities`/`AppleSystemBridge` 提供 expect/actual |
-| 新组件必须配 Gallery Section | [部分] | 37 个 Section（新增 `RangeSliderPreference`/`ScrollBar`/`SnackbarHost`/`RichTooltipBox`/`TopAppBar`/`CascadingListPopup`/`ContentUnavailableView`/`FloatingNavigationBar`，并扩展 `TabRowSection`）；仍有 `GlassSurface`、`ListRow` 系列、`NavigationRail`、`CircularProgressView`/`LinearProgressView`、`PullToRefresh`、`Separator`、`Surface`、`Form`、`GroupedList` 系列、`Scaffold` 系列、`TabBar`、`ListPopup`、`PlatformOverlay` 系列，以及大量 `macos`/`LiquidGlass` 基础件未直接演示 |
+| 新组件必须配 Gallery Section | [部分] | 51 个 Section，已补齐基础/布局/浮层/macOS 核心集；未单独演示的仅为 `LiquidGlass`/`LiquidGlassPill`/`LiquidGlassScrim` 原语（需 Scene 上下文，组合件已在 `LiquidGlassSection` 演示）与 macOS 组合件（`TitleBar`/`Toolbar`/`Inspector`/`MacTabView`/`Outline`/`Popover`/`PreferencePane`/`TableRow`/`NavigationSplitView`，核心集已在 `MacOsSection` 演示） |
 | 全端可编译 | [通过] | JVM 三模块与 iOS arm64 两模块编译成功，0 warning |
 | 库模块测试 | [部分] | `applewidgets-ui/src/commonTest` 有 `SnackbarHostStateTest`（4 测试）且 `jvmTest` 通过；`oink/src` 仍 0 测试，UI 测试因当前 headless 环境 Skiko 加载失败未纳入 |
-| Oink 同名组件薄委托 | [偏差] | 仅 `OinkButton`/`OinkIconButton` 薄委托；其余 100+ 自实现 |
+| Oink 同名组件薄委托 | [偏差] | `OinkButton`/`OinkIconButton`/`OinkEmptyState` 薄委托；其余 100+ 自实现 |
 | 皮肤槽清单同步 | [通过] | 19 个槽与 `OinkOverrides.kt` 一一对应，`AGENTS.md:99-101` 清单一致 |
 
 ---
@@ -286,10 +287,10 @@
 
 | 项 | 说明 |
 |---|---|
-| P2-1 导航运行时 | 对标 `miuix-nav`：`NavDisplay`/`NavController`/`NavBackStack`/`NavEntry`/预测返回/展开转场；当前 `NavigationStack.kt` 仅轻量控制器 |
+| P2-1 导航运行时 | [部分] `NavDisplay`/`NavController`/`NavBackStack`/`NavEntry` 已落地并有测试；预测返回/展开转场未做 |
 | P2-2 模糊/材质原语 | 对标 `miuix-blur` + `miuix-material`：`Backdrop`、`GlassMaterials`、`EdgeStroke`、`RuntimeShader`；能力不可用按半透明降级 |
 | P2-3 超椭圆 | 对标 `miuix-squircle`：从 `ContinuousCorner`/`OinkShape` 升级到完整 squircle 修饰器与 SDF |
-| P2-4 测试体系 | 建 `applewidgets-ui/src/commonTest`、`desktopTest` 和 `oink/src/commonTest`、`desktopTest`；先覆盖状态机、降级、参数契约，再补交互/像素测试 |
+| P2-4 测试体系 | [部分] `applewidgets-ui/commonTest` 24 个测试已覆盖状态机；`desktopTest`、`oink` 测试与交互/像素测试未做 |
 | P2-5 Baseline Profile | 对标 miuix Android baselineprofile 任务 |
 | P2-6 Desktop 窗口能力 | 对标 `miuix-window`（desktop only，JNA 系统装饰/拖拽） |
 | P2-7 图标符号 | 对标 `miuix-icons-symbol` 的可变字体符号 |
@@ -322,10 +323,11 @@
 | 2026-12-02（第一批落地后） | `./gradlew :applewidgets-ui:compileKotlinIosArm64 :oink:compileKotlinIosArm64 --console=plain` | BUILD SUCCESSFUL；0 warning |
 | 2026-12-02（第二批规范对齐后） | JVM 三模块 + iOS arm64 两模块编译 | BUILD SUCCESSFUL；0 warning |
 | 2026-12-02（第三批清债后） | 同上全量命令 | BUILD SUCCESSFUL；4 个测试通过；0 warning |
-| 2026-12-02（新增控件后） | `./gradlew :applewidgets-ui:compileKotlinJvm :oink:compileKotlinJvm :shared:compileKotlinJvm :applewidgets-ui:jvmTest :applewidgets-ui:compileKotlinIosArm64 :oink:compileKotlinIosArm64 --console=plain` | BUILD SUCCESSFUL；7 个测试通过；0 warning；IDE lint 0 error/0 warning |
+| 2026-12-02（新增控件后） | 同上全量命令 | BUILD SUCCESSFUL；7 个测试通过；0 warning |
+| 2026-12-02（导航/Gallery 全量补齐后） | `./gradlew :applewidgets-ui:compileKotlinJvm :oink:compileKotlinJvm :shared:compileKotlinJvm :applewidgets-ui:jvmTest :applewidgets-ui:compileKotlinIosArm64 :oink:compileKotlinIosArm64 --console=plain` | BUILD SUCCESSFUL；24 个测试通过；0 warning；IDE lint 0 error/0 warning |
 | 2026-12-02 | IDE lint（applewidgets-ui / oink / shared 源码根） | 0 error / 0 warning |
 | 2026-12-02 | 新增 `COMPONENT_RULES.md`，`AGENTS.md` 建立入口 | 规则文档含参数模板、令牌映射、硬规则、执行流程、AI 提示词模板 |
-| 2026-12-02 | 代码扫描 | applewidgets-ui commonMain 107 文件；Gallery 37 Section；`ComponentStyles` 74 令牌、`Colors` 28 语义色；按当前扫描口径允许例外外硬编码为 0（`borderWidth`/`shadow`/`widthIn`/默认宽度未纳入）；oink 19 个替换槽不变；新增 2 个 commonTest 文件（7 个测试） |
+| 2026-12-02 | 代码扫描 | applewidgets-ui commonMain 111 文件；Gallery 51 Section；`ComponentStyles` 74 令牌、`Colors` 28 语义色；按当前扫描口径允许例外外硬编码为 0（`borderWidth`/`shadow`/`widthIn`/默认宽度未纳入）；oink 19 个替换槽不变；4 个 commonTest 文件（24 个测试） |
 
 ---
 

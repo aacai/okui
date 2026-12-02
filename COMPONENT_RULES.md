@@ -127,7 +127,7 @@ fun ComponentName(
 
 - [必须] 新增状态机/宿主/降级逻辑时，至少加一个 `commonTest` 覆盖纯逻辑。
 - [必须] 交互与降级用 `desktopTest`（`compose.ui.test`），参考 miuix 的 `testTag + onNodeWithTag + mainClock.advanceTimeBy`。
-- [说明] `applewidgets-ui` 已建立 `commonTest` 基线（7 个状态机测试，`jvmTest` 通过）；`oink` 与 UI 交互测试仍属欠账，新增状态机/降级逻辑应继续补 `commonTest`。
+- [说明] `applewidgets-ui` 已建立 `commonTest` 基线（24 个状态机测试，`jvmTest` 通过）；`oink` 与 UI 交互测试仍属欠账，新增状态机/降级逻辑应继续补 `commonTest`。
 
 ### 3.11 编译与验收
 
@@ -195,7 +195,8 @@ fun ComponentName(
 - [已完成] `RangeSliderPreference`、`ScrollBar`、`SnackbarHost`、`RichTooltipBox`、`TopAppBar`/`SmallTopAppBar`、`CascadingListPopup`、`ContentUnavailableView`、`FloatingNavigationBar`、`TabRowStyle.Contoured` + Gallery。
 - [已完成] `ComponentStyles` 74 个令牌、`Colors` 28 个语义色；basic/layout/overlay/macos 全量收口。
 - [已完成] 按当前扫描口径，允许例外外硬编码为 0；例外见第 3.4 节。`borderWidth`/`shadow`/`widthIn`/默认宽度未纳入，属已知欠账。
-- [已完成] `commonTest` 基线 7 个测试，`jvmTest` 通过。
-- [未做] Oink 薄委托收敛、`oink`/UI 交互测试扩面、P2 大工程（nav/blur/material/squircle/baseline profile/window）。
+- [已完成] 轻量导航运行时 `NavEntry`/`NavBackStack`/`NavController`/`NavDisplay` + Gallery；51 个 Section 覆盖绝大多数公开控件。
+- [已完成] `commonTest` 基线 24 个测试，`jvmTest` 通过。
+- [部分] Oink 薄委托已覆盖 `OinkButton`/`OinkIconButton`/`OinkEmptyState`，其余仍待收敛；`oink`/UI 交互测试扩面、预测返回/展开转场、blur/material/squircle/baseline profile/window 未做。
 
 > 本文随规则变化更新；具体进度永远以 `checklist.md` 为准。

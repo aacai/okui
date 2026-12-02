@@ -43,23 +43,37 @@ import zhiqiu.app.component.dateTimePickerSection
 import zhiqiu.app.component.dialogSection
 import zhiqiu.app.component.dropdownSection
 import zhiqiu.app.component.floatingNavigationBarSection
+import zhiqiu.app.component.formSection
+import zhiqiu.app.component.glassSurfaceSection
+import zhiqiu.app.component.groupedListSection
 import zhiqiu.app.component.liquidGlassSection
+import zhiqiu.app.component.listPopupSection
+import zhiqiu.app.component.listRowSection
 import zhiqiu.app.component.macOsSection
+import zhiqiu.app.component.navigationRailSection
+import zhiqiu.app.component.navDisplaySection
 import zhiqiu.app.component.numberPickerSection
 import zhiqiu.app.component.oinkSection
 import zhiqiu.app.component.otherSection
 import zhiqiu.app.component.pickerViewSection
+import zhiqiu.app.component.platformOverlaySection
 import zhiqiu.app.component.progressIndicatorSection
+import zhiqiu.app.component.progressViewsSection
+import zhiqiu.app.component.pullToRefreshSection
 import zhiqiu.app.component.radioButtonSection
 import zhiqiu.app.component.rangeSliderPreferenceSection
 import zhiqiu.app.component.richTooltipBoxSection
+import zhiqiu.app.component.scaffoldSection
 import zhiqiu.app.component.scrollBarSection
 import zhiqiu.app.component.searchBarSection
+import zhiqiu.app.component.separatorSection
 import zhiqiu.app.component.sliderSection
 import zhiqiu.app.component.snackbarHostSection
 import zhiqiu.app.component.snackbarSection
 import zhiqiu.app.component.spinnerSection
+import zhiqiu.app.component.surfaceSection
 import zhiqiu.app.component.switchSection
+import zhiqiu.app.component.tabBarSection
 import zhiqiu.app.component.tabRowSection
 import zhiqiu.app.component.textFieldSection
 import zhiqiu.app.component.themeSection
@@ -178,6 +192,20 @@ fun App(
                     dateTimePickerSection()
                     otherSection(onShowToast = { toastMessage = it })
                     macOsSection()
+                    glassSurfaceSection()
+                    listRowSection()
+                    navigationRailSection()
+                    navDisplaySection()
+                    progressViewsSection()
+                    pullToRefreshSection()
+                    separatorSection()
+                    surfaceSection()
+                    formSection()
+                    groupedListSection()
+                    scaffoldSection()
+                    tabBarSection()
+                    listPopupSection()
+                    platformOverlaySection()
                     themeSection(
                         state = themeState,
                         aboutSummary = Greeting().greet(),

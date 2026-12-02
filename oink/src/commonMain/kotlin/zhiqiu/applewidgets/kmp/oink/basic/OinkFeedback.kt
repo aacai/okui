@@ -8,6 +8,8 @@ import zhiqiu.applewidgets.kmp.oink.overlay.*
 import zhiqiu.applewidgets.kmp.oink.primitives.*
 import zhiqiu.applewidgets.kmp.oink.responsive.*
 import zhiqiu.applewidgets.kmp.oink.theme.*
+import zhiqiu.applewidgets.kmp.basic.ContentUnavailableView
+import zhiqiu.applewidgets.kmp.basic.ContentUnavailableViewDefaults
 
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
@@ -96,36 +98,31 @@ fun OinkEmptyState(
     action: (@Composable () -> Unit)? = null,
     colors: OinkEmptyStateColors = OinkEmptyStateDefaults.colors(),
 ) {
-    Column(
-        modifier = modifier.fillMaxWidth().padding(OinkEmptyStateDefaults.Padding),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Box(
-            Modifier.size(OinkEmptyStateDefaults.IconContainerSize).clip(CircleShape).background(colors.iconContainer),
-            contentAlignment = Alignment.Center,
-        ) {
-            OinkIcon(icon, null, tint = colors.icon, size = 24.dp)
-        }
-        OinkText(
-            text = title,
-            color = colors.title,
-            style = OinkTheme.textStyles.h4,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 16.dp),
-        )
-        if (text != null) {
-            OinkText(
-                text = text,
-                color = colors.description,
-                style = OinkTheme.textStyles.caption,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = 6.dp),
-            )
-        }
-        if (action != null) {
-            Box(Modifier.padding(top = 18.dp)) { action() }
-        }
-    }
+    ContentUnavailableView(
+        title = title,
+        modifier = modifier.fillMaxWidth(),
+        description = text,
+        icon = {
+            Box(
+                Modifier
+                    .size(OinkEmptyStateDefaults.IconContainerSize)
+                    .clip(CircleShape)
+                    .background(colors.iconContainer),
+                contentAlignment = Alignment.Center,
+            ) {
+                OinkIcon(icon, null, tint = colors.icon, size = 24.dp)
+            }
+        },
+        actions = if (action != null) {
+            { action() }
+        } else {
+            null
+        },
+        colors = ContentUnavailableViewDefaults.colors(
+            titleColor = colors.title,
+            descriptionColor = colors.description,
+        ),
+    )
 }
 
 /**

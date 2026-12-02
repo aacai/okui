@@ -201,6 +201,7 @@ internal fun OinkTabsImpl(params: TabRowParams) {
         selectedIndex = params.selectedIndex,
         onSelectedChange = params.onSelect,
         modifier = params.modifier,
+        contoured = params.style == zhiqiu.applewidgets.kmp.basic.TabRowStyle.Contoured,
     )
 }
 

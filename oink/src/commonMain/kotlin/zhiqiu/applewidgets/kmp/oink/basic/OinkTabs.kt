@@ -33,6 +33,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import zhiqiu.applewidgets.kmp.theme.AppleWidgetsTheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
@@ -49,6 +50,7 @@ fun OinkTabs(
     selectedIndex: Int,
     onSelectedChange: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    contoured: Boolean = false,
     colors: OinkTabsColors = OinkTabsDefaults.colors(),
 ) {
     if (tabs.isEmpty()) return
@@ -80,10 +82,19 @@ fun OinkTabs(
                     tween(OinkMotion.Dur2, easing = OinkMotion.EaseOut),
                     label = "tabText",
                 )
+                val contour = if (contoured && selected) {
+                    Modifier
+                        .padding(horizontal = 4.dp, vertical = 4.dp)
+                        .clip(AppleWidgetsTheme.componentStyles.tabContourShape)
+                        .background(AppleWidgetsTheme.colorScheme.accent.copy(alpha = 0.14f))
+                } else {
+                    Modifier
+                }
                 Box(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight()
+                        .then(contour)
                         .hoverable(interaction)
                         .clickable(interactionSource = interaction, indication = null) { onSelectedChange(index) },
                     contentAlignment = Alignment.Center,

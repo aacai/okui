@@ -86,6 +86,16 @@ data class ComponentStyles(
     val macOSTokenFieldMinHeight: Dp = 32.dp,
     val macOSTokenFieldMinInputWidth: Dp = 72.dp,
     val macOSToolbarSearchFieldWidth: Dp = 200.dp,
+
+    // 新增控件令牌
+    val appBarExpandedHeight: Dp = 96.dp,
+    val appBarCollapsedHeight: Dp = 56.dp,
+    val appBarHorizontalPadding: Dp = 16.dp,
+    val emptyStateIconSize: Dp = 64.dp,
+    val floatingNavHeight: Dp = 56.dp,
+    val floatingNavMinWidth: Dp = 240.dp,
+    val popupMenuMinWidth: Dp = 200.dp,
+    val tabContourShape: Shape = RoundedCornerShape(8.dp),
 )
 
 internal val LocalComponentStyles = staticCompositionLocalOf { ComponentStyles() }

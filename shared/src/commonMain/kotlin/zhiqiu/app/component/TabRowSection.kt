@@ -13,12 +13,14 @@ import zhiqiu.applewidgets.kmp.basic.Card
 import zhiqiu.applewidgets.kmp.basic.SegmentedControl
 import zhiqiu.applewidgets.kmp.basic.SmallTitle
 import zhiqiu.applewidgets.kmp.basic.TabRow
+import zhiqiu.applewidgets.kmp.basic.TabRowStyle
 import zhiqiu.applewidgets.kmp.basic.Text
 import zhiqiu.applewidgets.kmp.theme.AppleWidgetsTheme
 
 fun LazyListScope.tabRowSection() {
     item(key = "tabRow") {
         var tab by remember { mutableIntStateOf(0) }
+        var contourTab by remember { mutableIntStateOf(0) }
         var segment by remember { mutableIntStateOf(0) }
         val tabs = remember { listOf("Tab 1", "Tab 2", "Tab 3") }
 
@@ -30,6 +32,13 @@ fun LazyListScope.tabRowSection() {
             modifier = Modifier
                 .padding(horizontal = 12.dp)
                 .padding(bottom = 12.dp),
+        )
+        TabRow(
+            tabs = tabs,
+            selectedIndex = contourTab,
+            onSelect = { contourTab = it },
+            style = TabRowStyle.Contoured,
+            modifier = Modifier.padding(horizontal = 12.dp),
         )
         Card(modifier = Modifier.demoCard()) {
             Column(Modifier.padding(16.dp)) {

@@ -13,10 +13,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import zhiqiu.applewidgets.kmp.theme.AppleWidgetsTheme
+
+/** 标签栏视觉变体：Plain 为下划线指示，Contoured 为轮廓胶囊。 */
+enum class TabRowStyle {
+    Plain,
+    Contoured,
+}
 
 @Composable
 fun TabRow(
@@ -24,11 +31,12 @@ fun TabRow(
     selectedIndex: Int,
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    style: TabRowStyle = TabRowStyle.Plain,
     colors: TabRowColors = TabRowDefaults.colors(),
 ) {
     val impl = LocalTabRowImpl.current
     if (impl != null) {
-        impl(TabRowParams(tabs, selectedIndex, onSelect, modifier, colors))
+        impl(TabRowParams(tabs, selectedIndex, onSelect, modifier, style, colors))
         return
     }
     val styles = AppleWidgetsTheme.componentStyles
@@ -36,9 +44,18 @@ fun TabRow(
         Row(Modifier.fillMaxWidth()) {
             tabs.forEachIndexed { index, title ->
                 val selected = index == selectedIndex
+                val contour = if (style == TabRowStyle.Contoured && selected) {
+                    Modifier
+                        .padding(horizontal = 4.dp, vertical = 4.dp)
+                        .clip(styles.tabContourShape)
+                        .background(colors.indicatorColor.copy(alpha = 0.14f))
+                } else {
+                    Modifier
+                }
                 Box(
                     modifier = Modifier
                         .weight(1f)
+                        .then(contour)
                         .clickable { onSelect(index) }
                         .padding(vertical = 10.dp),
                     contentAlignment = Alignment.Center,
@@ -52,21 +69,23 @@ fun TabRow(
                 }
             }
         }
-        Box(Modifier.fillMaxWidth().height(styles.dividerThickness).background(colors.dividerColor))
-        Row(Modifier.fillMaxWidth()) {
-            tabs.forEachIndexed { index, _ ->
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(styles.indicatorHeight)
-                        .background(
-                            if (index == selectedIndex) {
-                                colors.indicatorColor
-                            } else {
-                                colors.indicatorColor.copy(alpha = 0f)
-                            },
-                        ),
-                )
+        if (style == TabRowStyle.Plain) {
+            Box(Modifier.fillMaxWidth().height(styles.dividerThickness).background(colors.dividerColor))
+            Row(Modifier.fillMaxWidth()) {
+                tabs.forEachIndexed { index, _ ->
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(styles.indicatorHeight)
+                            .background(
+                                if (index == selectedIndex) {
+                                    colors.indicatorColor
+                                } else {
+                                    colors.indicatorColor.copy(alpha = 0f)
+                                },
+                            ),
+                    )
+                }
             }
         }
     }
@@ -102,6 +121,7 @@ data class TabRowParams(
     val selectedIndex: Int,
     val onSelect: (Int) -> Unit,
     val modifier: Modifier,
+    val style: TabRowStyle,
     val colors: TabRowColors,
 )
 

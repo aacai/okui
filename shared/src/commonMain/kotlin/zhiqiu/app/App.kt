@@ -27,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import zhiqiu.app.component.appBarSection
 import zhiqiu.app.component.arrowSection
 import zhiqiu.app.component.badgeSection
 import zhiqiu.app.component.basicComponentSection
@@ -34,11 +35,14 @@ import zhiqiu.app.component.bottomSheetSection
 import zhiqiu.app.component.breadcrumbBarSection
 import zhiqiu.app.component.buttonSection
 import zhiqiu.app.component.cardSection
+import zhiqiu.app.component.cascadingListPopupSection
 import zhiqiu.app.component.checkboxSection
 import zhiqiu.app.component.colorPickerSection
+import zhiqiu.app.component.contentUnavailableViewSection
 import zhiqiu.app.component.dateTimePickerSection
 import zhiqiu.app.component.dialogSection
 import zhiqiu.app.component.dropdownSection
+import zhiqiu.app.component.floatingNavigationBarSection
 import zhiqiu.app.component.liquidGlassSection
 import zhiqiu.app.component.macOsSection
 import zhiqiu.app.component.numberPickerSection
@@ -147,11 +151,14 @@ fun App(
                     radioButtonSection()
                     buttonSection()
                     tabRowSection()
+                    floatingNavigationBarSection()
+                    appBarSection()
                     breadcrumbBarSection()
                     arrowSection()
                     dialogSection()
                     bottomSheetSection()
                     dropdownSection()
+                    cascadingListPopupSection()
                     spinnerSection()
                     snackbarSection(onShowToast = { toastMessage = it })
                     snackbarHostSection()
@@ -162,6 +169,7 @@ fun App(
                     rangeSliderPreferenceSection()
                     scrollBarSection()
                     cardSection()
+                    contentUnavailableViewSection()
                     tooltipSection()
                     richTooltipBoxSection()
                     badgeSection()

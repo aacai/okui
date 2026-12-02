@@ -14,10 +14,12 @@ kotlin {
     jvm()
     js {
         browser()
+        binaries.executable()
     }
     @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         browser()
+        binaries.executable()
     }
     android {
         namespace = "zhiqiu.applewidgets.ui"

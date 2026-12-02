@@ -127,9 +127,10 @@ internal fun ClearButton(
     modifier: Modifier = Modifier,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
+    val styles = AppleWidgetsTheme.componentStyles
     Box(
         modifier = modifier
-            .size(22.dp)
+            .size(styles.textFieldTrailingIconSize)
             .clip(CircleShape)
             .clickable(
                 interactionSource = interactionSource,
@@ -139,7 +140,7 @@ internal fun ClearButton(
             ),
         contentAlignment = Alignment.Center,
     ) {
-        Canvas(Modifier.size(10.dp)) {
+        Canvas(Modifier.size(styles.textFieldClearIconSize)) {
             val stroke = 1.6.dp.toPx()
             drawLine(tint, Offset(0f, 0f), Offset(size.width, size.height), strokeWidth = stroke, cap = StrokeCap.Round)
             drawLine(tint, Offset(size.width, 0f), Offset(0f, size.height), strokeWidth = stroke, cap = StrokeCap.Round)

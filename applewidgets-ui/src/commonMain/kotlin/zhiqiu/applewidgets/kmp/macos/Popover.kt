@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -22,14 +21,14 @@ fun Popover(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val colors = AppleWidgetsTheme.colorScheme
-    val shape = RoundedCornerShape(10.dp)
+    val styles = AppleWidgetsTheme.componentStyles
     Column(
         modifier = modifier
             .widthIn(min = 180.dp, max = 320.dp)
-            .shadow(12.dp, shape)
-            .clip(shape)
+            .shadow(12.dp, styles.macOSPopoverShape)
+            .clip(styles.macOSPopoverShape)
             .background(colors.secondarySystemGroupedBackground)
-            .border(0.5.dp, colors.separator, shape)
+            .border(0.5.dp, colors.separator, styles.macOSPopoverShape)
             .padding(12.dp),
         content = content,
     )

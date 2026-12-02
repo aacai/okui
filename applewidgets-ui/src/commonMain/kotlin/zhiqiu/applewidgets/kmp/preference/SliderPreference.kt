@@ -16,17 +16,17 @@ import zhiqiu.applewidgets.kmp.theme.AppleWidgetsTheme
 @Composable
 @NonRestartableComposable
 fun SliderPreference(
-    value: Float,
     onValueChange: (Float) -> Unit,
+    value: Float,
     title: String,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    showValue: Boolean = true,
     titleColor: BasicComponentColors = BasicComponentDefaults.titleColor(),
     summary: String? = null,
     summaryColor: BasicComponentColors = BasicComponentDefaults.summaryColor(),
     valueRange: ClosedFloatingPointRange<Float> = 0f..1f,
-    showValue: Boolean = true,
     insideMargin: PaddingValues = BasicComponentDefaults.InsideMargin,
-    enabled: Boolean = true,
 ) {
     BasicComponent(
         modifier = modifier,

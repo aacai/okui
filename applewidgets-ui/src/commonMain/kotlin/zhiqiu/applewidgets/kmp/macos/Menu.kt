@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -42,14 +41,14 @@ fun MenuPanel(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val colors = AppleWidgetsTheme.colorScheme
-    val shape = RoundedCornerShape(8.dp)
+    val styles = AppleWidgetsTheme.componentStyles
     Column(
         modifier = modifier
             .widthIn(min = 160.dp, max = 280.dp)
-            .shadow(8.dp, shape)
-            .clip(shape)
+            .shadow(8.dp, styles.macOSMenuShape)
+            .clip(styles.macOSMenuShape)
             .background(colors.secondarySystemGroupedBackground)
-            .border(0.5.dp, colors.separator, shape)
+            .border(0.5.dp, colors.separator, styles.macOSMenuShape)
             .padding(vertical = 4.dp),
         content = content,
     )
@@ -66,6 +65,7 @@ fun MenuItem(
     selected: Boolean = false,
 ) {
     val colors = AppleWidgetsTheme.colorScheme
+    val styles = AppleWidgetsTheme.componentStyles
     val fg = when {
         !enabled -> colors.tertiaryLabel
         destructive -> colors.destructive
@@ -76,8 +76,8 @@ fun MenuItem(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 4.dp)
-            .clip(RoundedCornerShape(4.dp))
-            .background(if (selected) colors.accent else androidx.compose.ui.graphics.Color.Transparent)
+            .clip(styles.macOSTokenShape)
+            .background(if (selected) colors.accent else colors.secondarySystemGroupedBackground.copy(alpha = 0f))
             .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = 10.dp, vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically,

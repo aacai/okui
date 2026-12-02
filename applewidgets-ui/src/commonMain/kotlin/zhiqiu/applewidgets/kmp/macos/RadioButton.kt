@@ -15,9 +15,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import zhiqiu.applewidgets.kmp.basic.Text
+import zhiqiu.applewidgets.kmp.platform.performToggleHaptic
 import zhiqiu.applewidgets.kmp.theme.AppleWidgetsTheme
 
 @Composable
@@ -27,14 +29,19 @@ fun RadioButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
+    val haptic = LocalHapticFeedback.current
     val colors = AppleWidgetsTheme.colorScheme
+    val styles = AppleWidgetsTheme.componentStyles
     val border = if (selected) colors.accent else colors.opaqueSeparator
     val selectable = if (onClick != null) {
         Modifier.selectable(
             selected = selected,
             enabled = enabled,
             role = Role.RadioButton,
-            onClick = onClick,
+            onClick = {
+                haptic.performToggleHaptic(on = true)
+                onClick()
+            },
         )
     } else {
         Modifier
@@ -42,16 +49,16 @@ fun RadioButton(
     Box(
         modifier = modifier
             .then(selectable)
-            .size(18.dp)
+            .size(styles.macOSRadioButtonSize)
             .clip(CircleShape)
-            .border(1.5.dp, if (enabled) border else colors.tertiaryLabel, CircleShape)
+            .border(styles.radioButtonBorderWidth, if (enabled) border else colors.tertiaryLabel, CircleShape)
             .background(colors.systemBackground),
         contentAlignment = Alignment.Center,
     ) {
         if (selected) {
             Box(
                 modifier = Modifier
-                    .size(10.dp)
+                    .size(styles.radioButtonDotSize)
                     .clip(CircleShape)
                     .background(if (enabled) colors.accent else colors.tertiaryLabel),
             )
@@ -67,6 +74,7 @@ fun RadioGroup(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
+    val haptic = LocalHapticFeedback.current
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         options.forEachIndexed { index, label ->
             Row(
@@ -75,7 +83,10 @@ fun RadioGroup(
                     selected = index == selectedIndex,
                     enabled = enabled,
                     role = Role.RadioButton,
-                    onClick = { onSelect(index) },
+                    onClick = {
+                        haptic.performToggleHaptic(on = true)
+                        onSelect(index)
+                    },
                 ),
             ) {
                 RadioButton(

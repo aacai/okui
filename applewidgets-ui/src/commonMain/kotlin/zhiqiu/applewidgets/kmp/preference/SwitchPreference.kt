@@ -7,6 +7,7 @@ import androidx.compose.runtime.NonRestartableComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import zhiqiu.applewidgets.kmp.basic.BasicComponent
 import zhiqiu.applewidgets.kmp.basic.BasicComponentColors
@@ -14,6 +15,7 @@ import zhiqiu.applewidgets.kmp.basic.BasicComponentDefaults
 import zhiqiu.applewidgets.kmp.basic.Switch
 import zhiqiu.applewidgets.kmp.basic.SwitchColors
 import zhiqiu.applewidgets.kmp.basic.SwitchDefaults
+import zhiqiu.applewidgets.kmp.platform.performToggleHaptic
 
 /**
  * 设置行 + Switch（委托 [BasicComponent]）。
@@ -21,10 +23,11 @@ import zhiqiu.applewidgets.kmp.basic.SwitchDefaults
 @Composable
 @NonRestartableComposable
 fun SwitchPreference(
-    checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
+    checked: Boolean,
     title: String,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     titleColor: BasicComponentColors = BasicComponentDefaults.titleColor(),
     summary: String? = null,
     summaryColor: BasicComponentColors = BasicComponentDefaults.summaryColor(),
@@ -32,9 +35,9 @@ fun SwitchPreference(
     endActions: @Composable (RowScope.() -> Unit)? = null,
     switchColors: SwitchColors = SwitchDefaults.switchColors(),
     insideMargin: PaddingValues = BasicComponentDefaults.InsideMargin,
-    enabled: Boolean = true,
 ) {
     val currentOnCheckedChange by rememberUpdatedState(onCheckedChange)
+    val haptic = LocalHapticFeedback.current
     BasicComponent(
         modifier = modifier,
         title = title,
@@ -52,7 +55,13 @@ fun SwitchPreference(
             )
         },
         insideMargin = insideMargin,
-        onClick = { if (enabled) currentOnCheckedChange(!checked) },
+        onClick = {
+            if (enabled) {
+                val next = !checked
+                haptic.performToggleHaptic(next)
+                currentOnCheckedChange(next)
+            }
+        },
         role = Role.Switch,
         enabled = enabled,
     )

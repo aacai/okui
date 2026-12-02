@@ -54,20 +54,21 @@ object ChipDefaults {
     @Composable
     fun colors(selected: Boolean): ChipColors {
         val c = AppleWidgetsTheme.colorScheme
+        val transparent = c.label.copy(alpha = 0f)
         return if (selected) {
             ChipColors(
                 containerColor = c.accent,
                 contentColor = c.onAccent,
-                borderColor = Color.Transparent,
+                borderColor = transparent,
                 disabledContainerColor = c.fill,
                 disabledContentColor = c.tertiaryLabel,
             )
         } else {
             ChipColors(
-                containerColor = Color.Transparent,
+                containerColor = transparent,
                 contentColor = c.label,
                 borderColor = c.opaqueSeparator,
-                disabledContainerColor = Color.Transparent,
+                disabledContainerColor = transparent,
                 disabledContentColor = c.tertiaryLabel,
             )
         }

@@ -159,7 +159,7 @@ fun Button(
                 .clip(buttonShape)
                 .background(container)
                 .then(
-                    if (colors.borderColor != Color.Transparent) {
+                    if (colors.borderWidth > 0.dp && colors.borderColor.alpha > 0f) {
                         Modifier.border(colors.borderWidth, colors.borderColor, buttonShape)
                     } else {
                         Modifier
@@ -239,7 +239,7 @@ object ButtonDefaults {
         disabledContainerColor: Color = AppleWidgetsTheme.colorScheme.fill,
         disabledContentColor: Color = AppleWidgetsTheme.colorScheme.tertiaryLabel,
         hoveredContainerColor: Color = containerColor,
-        borderColor: Color = Color.Transparent,
+        borderColor: Color = containerColor,
         borderWidth: Dp = 0.dp,
     ): ButtonColors = ButtonColors(
         containerColor = containerColor,
@@ -254,6 +254,7 @@ object ButtonDefaults {
     @Composable
     fun colors(style: ButtonStyle): ButtonColors {
         val c = AppleWidgetsTheme.colorScheme
+        val transparent = c.label.copy(alpha = 0f)
         return when (style) {
             ButtonStyle.Neutral -> buttonColors(containerColor = c.fill, contentColor = c.label)
             ButtonStyle.Filled -> buttonColors()
@@ -262,14 +263,14 @@ object ButtonDefaults {
                 contentColor = c.accent,
             )
             ButtonStyle.Bordered -> buttonColors(
-                containerColor = Color.Transparent,
+                containerColor = transparent,
                 contentColor = c.accent,
-                disabledContainerColor = Color.Transparent,
+                disabledContainerColor = transparent,
             )
             ButtonStyle.Plain -> buttonColors(
-                containerColor = Color.Transparent,
+                containerColor = transparent,
                 contentColor = c.accent,
-                disabledContainerColor = Color.Transparent,
+                disabledContainerColor = transparent,
             )
             ButtonStyle.Inverted -> buttonColors(
                 containerColor = c.label,
@@ -277,7 +278,7 @@ object ButtonDefaults {
             )
             ButtonStyle.Destructive -> buttonColors(
                 containerColor = c.destructive,
-                contentColor = Color.White,
+                contentColor = c.onAccent,
             )
         }
     }
@@ -290,7 +291,7 @@ data class ButtonColors(
     val disabledContainerColor: Color,
     val disabledContentColor: Color,
     val hoveredContainerColor: Color = containerColor,
-    val borderColor: Color = Color.Transparent,
+    val borderColor: Color = containerColor,
     val borderWidth: Dp = 0.dp,
 )
 

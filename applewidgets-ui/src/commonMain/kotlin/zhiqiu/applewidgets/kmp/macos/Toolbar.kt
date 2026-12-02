@@ -29,6 +29,7 @@ fun Toolbar(
     trailing: @Composable RowScope.() -> Unit = {},
 ) {
     val colors = AppleWidgetsTheme.colorScheme
+    val styles = AppleWidgetsTheme.componentStyles
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -37,7 +38,7 @@ fun Toolbar(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(52.dp)
+                .height(styles.macOSToolbarHeight)
                 .padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {

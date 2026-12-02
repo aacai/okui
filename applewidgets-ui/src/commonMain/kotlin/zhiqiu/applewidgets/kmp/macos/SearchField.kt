@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -30,7 +29,7 @@ fun SearchField(
     enabled: Boolean = true,
 ) {
     val colors = AppleWidgetsTheme.colorScheme
-    val shape = RoundedCornerShape(6.dp)
+    val styles = AppleWidgetsTheme.componentStyles
     BasicTextField(
         value = value,
         onValueChange = onValueChange,
@@ -39,8 +38,8 @@ fun SearchField(
         textStyle = AppleWidgetsTheme.textStyles.callout.copy(color = colors.label),
         cursorBrush = SolidColor(colors.accent),
         modifier = modifier
-            .defaultMinSize(minHeight = 28.dp)
-            .clip(shape)
+            .defaultMinSize(minHeight = styles.macOSControlMinHeight)
+            .clip(styles.macOSControlShape)
             .background(colors.tertiaryFill)
             .padding(horizontal = 8.dp, vertical = 5.dp),
         decorationBox = { inner ->
@@ -65,10 +64,11 @@ fun ToolbarSearchField(
     modifier: Modifier = Modifier,
     placeholder: String = "搜索",
 ) {
+    val styles = AppleWidgetsTheme.componentStyles
     SearchField(
         value = value,
         onValueChange = onValueChange,
-        modifier = modifier.width(200.dp),
+        modifier = modifier.width(styles.macOSToolbarSearchFieldWidth),
         placeholder = placeholder,
     )
 }

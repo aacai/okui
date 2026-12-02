@@ -4,25 +4,28 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.NonRestartableComposable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import zhiqiu.applewidgets.kmp.basic.BasicComponent
 import zhiqiu.applewidgets.kmp.basic.BasicComponentColors
 import zhiqiu.applewidgets.kmp.basic.BasicComponentDefaults
 import zhiqiu.applewidgets.kmp.basic.RadioButton
+import zhiqiu.applewidgets.kmp.platform.performToggleHaptic
 
 @Composable
 @NonRestartableComposable
 fun RadioButtonPreference(
-    selected: Boolean,
     onClick: () -> Unit,
+    selected: Boolean,
     title: String,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     titleColor: BasicComponentColors = BasicComponentDefaults.titleColor(),
     summary: String? = null,
     summaryColor: BasicComponentColors = BasicComponentDefaults.summaryColor(),
     insideMargin: PaddingValues = BasicComponentDefaults.InsideMargin,
-    enabled: Boolean = true,
 ) {
+    val haptic = LocalHapticFeedback.current
     BasicComponent(
         modifier = modifier,
         title = title,
@@ -33,7 +36,10 @@ fun RadioButtonPreference(
             RadioButton(selected = selected, onClick = onClick, enabled = enabled)
         },
         insideMargin = insideMargin,
-        onClick = onClick,
+        onClick = {
+            haptic.performToggleHaptic(on = true)
+            onClick()
+        },
         role = Role.RadioButton,
         enabled = enabled,
     )

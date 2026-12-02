@@ -8,14 +8,15 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.unit.dp
+import zhiqiu.applewidgets.kmp.platform.performToggleHaptic
 import zhiqiu.applewidgets.kmp.theme.AppleWidgetsTheme
 
 @Composable
@@ -30,7 +31,10 @@ fun Checkbox(
         impl(CheckboxParams(checked, onCheckedChange, modifier, enabled))
         return
     }
+    val currentOnCheckedChange by rememberUpdatedState(onCheckedChange)
+    val haptic = LocalHapticFeedback.current
     val colors = AppleWidgetsTheme.colorScheme
+    val styles = AppleWidgetsTheme.componentStyles
     val fill by animateColorAsState(
         when {
             checked && enabled -> colors.accent
@@ -40,12 +44,15 @@ fun Checkbox(
     )
     val borderColor = if (checked) fill else colors.opaqueSeparator
 
-    val toggle = if (onCheckedChange != null) {
+    val toggle = if (currentOnCheckedChange != null) {
         Modifier.toggleable(
             value = checked,
             enabled = enabled,
             role = Role.Checkbox,
-            onValueChange = onCheckedChange,
+            onValueChange = { value ->
+                haptic.performToggleHaptic(value)
+                currentOnCheckedChange?.invoke(value)
+            },
         )
     } else {
         Modifier
@@ -54,10 +61,10 @@ fun Checkbox(
     Box(
         modifier = modifier
             .then(toggle)
-            .size(22.dp)
-            .clip(RoundedCornerShape(6.dp))
+            .size(styles.checkboxSize)
+            .clip(styles.checkboxShape)
             .background(fill)
-            .border(1.5.dp, borderColor, RoundedCornerShape(6.dp)),
+            .border(styles.checkboxBorderWidth, borderColor, styles.checkboxShape),
         contentAlignment = Alignment.Center,
     ) {
         if (checked) {

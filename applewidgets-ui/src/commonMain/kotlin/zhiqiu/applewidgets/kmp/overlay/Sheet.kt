@@ -66,8 +66,8 @@ fun Sheet(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth(0.12f)
-                            .height(5.dp)
-                            .clip(RoundedCornerShape(2.5.dp))
+                            .height(AppleWidgetsTheme.componentStyles.sheetGrabberHeight)
+                            .clip(AppleWidgetsTheme.componentStyles.sheetGrabberShape)
                             .background(colors.tertiaryFill),
                     )
                 }

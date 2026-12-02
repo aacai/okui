@@ -4,19 +4,26 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
+import zhiqiu.applewidgets.kmp.platform.performToggleHaptic
 import zhiqiu.applewidgets.kmp.theme.LocalContentColor
 
 @Composable
 fun ToggleButton(
-    checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
+    checked: Boolean,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     content: @Composable RowScope.() -> Unit,
 ) {
+    val haptic = LocalHapticFeedback.current
     Button(
-        onClick = { onCheckedChange(!checked) },
+        onClick = {
+            val next = !checked
+            haptic.performToggleHaptic(next)
+            onCheckedChange(next)
+        },
         modifier = modifier,
         enabled = enabled,
         colors = if (checked) {
@@ -31,15 +38,15 @@ fun ToggleButton(
 
 @Composable
 fun ToggleButton(
-    text: String,
-    checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
+    checked: Boolean,
+    text: String,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
     ToggleButton(
-        checked = checked,
         onCheckedChange = onCheckedChange,
+        checked = checked,
         modifier = modifier,
         enabled = enabled,
     ) {

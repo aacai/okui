@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,8 +28,9 @@ fun Stepper(
     showValue: Boolean = true,
 ) {
     val colors = AppleWidgetsTheme.colorScheme
-    val shape = RoundedCornerShape(6.dp)
-    val bg = if (AppleWidgetsTheme.isDark) androidx.compose.ui.graphics.Color(0xFF3A3A3C) else androidx.compose.ui.graphics.Color(0xFFF6F6F6)
+    val styles = AppleWidgetsTheme.componentStyles
+    val shape = styles.macOSControlShape
+    val bg = colors.macOSControlBackground
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
         if (showValue) {
             Text(
@@ -39,13 +39,13 @@ fun Stepper(
                 color = colors.label,
                 textAlign = TextAlign.End,
                 modifier = Modifier
-                    .width(40.dp)
+                    .width(styles.macOSStepperValueWidth)
                     .padding(end = 8.dp),
             )
         }
         Column(
             modifier = Modifier
-                .defaultMinSize(minWidth = 22.dp)
+                .defaultMinSize(minWidth = styles.macOSStepperMinWidth)
                 .clip(shape)
                 .background(bg)
                 .border(0.5.dp, colors.opaqueSeparator, shape),

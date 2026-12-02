@@ -42,6 +42,8 @@ fun oinkAppleColors(c: OinkColors): Colors = Colors(
     switchTrackOff = c.well2,
     switchTrackOn = c.accent,
     windowDimming = c.scrim,
+    macOSControlBackground = c.surface,
+    macOSControlBorder = c.line2,
 )
 
 fun oinkAppleTextStyles(t: OinkTextStyles): TextStyles = TextStyles(

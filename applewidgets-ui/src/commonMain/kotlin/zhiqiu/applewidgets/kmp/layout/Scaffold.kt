@@ -43,8 +43,8 @@ fun Scaffold(
 @Composable
 fun ScaffoldOverlayHost(
     modifier: Modifier = Modifier,
-    content: @Composable () -> Unit,
     overlay: @Composable () -> Unit = {},
+    content: @Composable () -> Unit,
 ) {
     Box(modifier = modifier.fillMaxSize()) {
         content()

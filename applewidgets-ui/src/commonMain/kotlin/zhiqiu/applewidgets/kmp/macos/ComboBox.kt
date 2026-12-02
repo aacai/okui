@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,15 +32,15 @@ fun ComboBox(
 ) {
     var expanded by remember { mutableStateOf(false) }
     val colors = AppleWidgetsTheme.colorScheme
-    val shape = RoundedCornerShape(6.dp)
+    val styles = AppleWidgetsTheme.componentStyles
     val label = options.getOrNull(selectedIndex) ?: ""
     Box(modifier = modifier) {
         Row(
             modifier = Modifier
-                .defaultMinSize(minHeight = 28.dp)
-                .clip(shape)
+                .defaultMinSize(minHeight = styles.macOSControlMinHeight)
+                .clip(styles.macOSControlShape)
                 .background(if (AppleWidgetsTheme.isDark) colors.tertiaryFill else colors.secondarySystemBackground)
-                .border(0.5.dp, colors.separator, shape)
+                .border(0.5.dp, colors.separator, styles.macOSControlShape)
                 .clickable(enabled = enabled) { expanded = true }
                 .padding(horizontal = 10.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -59,9 +58,9 @@ fun ComboBox(
                 Column(
                     Modifier
                         .fillMaxWidth(0.5f)
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(styles.macOSMenuShape)
                         .background(colors.secondarySystemBackground)
-                        .border(0.5.dp, colors.separator, RoundedCornerShape(8.dp)),
+                        .border(0.5.dp, colors.separator, styles.macOSMenuShape),
                 ) {
                     options.forEachIndexed { index, option ->
                         Text(

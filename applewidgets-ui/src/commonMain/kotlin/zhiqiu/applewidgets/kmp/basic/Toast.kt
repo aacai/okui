@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
@@ -47,7 +46,7 @@ fun Toast(
     ) {
         Box(
             Modifier
-                .clip(RoundedCornerShape(ToastDefaults.CornerRadius))
+                .clip(AppleWidgetsTheme.componentStyles.toastShape)
                 .background(colors.containerColor)
                 .padding(horizontal = 18.dp, vertical = 12.dp),
         ) {
@@ -105,11 +104,11 @@ object ToastDefaults {
     @Composable
     fun colors(
         containerColor: Color = if (AppleWidgetsTheme.isDark) {
-            Color(0xE62C2C2E)
+            AppleWidgetsTheme.colorScheme.secondarySystemGroupedBackground
         } else {
-            Color(0xE63A3A3C)
+            AppleWidgetsTheme.colorScheme.tertiarySystemBackground
         },
-        contentColor: Color = Color.White,
+        contentColor: Color = AppleWidgetsTheme.colorScheme.label,
     ): ToastColors = ToastColors(containerColor, contentColor)
 }
 

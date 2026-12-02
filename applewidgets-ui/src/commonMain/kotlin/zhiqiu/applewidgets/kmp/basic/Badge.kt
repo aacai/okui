@@ -43,7 +43,7 @@ fun Badge(
             Text(
                 text = label,
                 style = AppleWidgetsTheme.textStyles.caption2,
-                color = Color.White,
+                color = AppleWidgetsTheme.colorScheme.onAccent,
             )
         }
     }

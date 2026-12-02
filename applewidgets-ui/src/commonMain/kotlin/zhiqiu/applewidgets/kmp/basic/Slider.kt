@@ -17,7 +17,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntOffset
@@ -39,30 +38,31 @@ fun Slider(
         return
     }
     val colors = AppleWidgetsTheme.colorScheme
+    val styles = AppleWidgetsTheme.componentStyles
     val fraction = ((value - valueRange.start) / (valueRange.endInclusive - valueRange.start)).coerceIn(0f, 1f)
     val density = LocalDensity.current
 
     BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
-            .height(44.dp),
+            .height(styles.sliderHeight),
         contentAlignment = Alignment.CenterStart,
     ) {
         val trackWidthPx = with(density) { maxWidth.toPx() }
-        val thumbRadiusPx = with(density) { 14.dp.toPx() }
+        val thumbRadiusPx = with(density) { (styles.sliderThumbSize / 2).toPx() }
         val travel = (trackWidthPx - thumbRadiusPx * 2).coerceAtLeast(1f)
 
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(4.dp)
-                .clip(RoundedCornerShape(2.dp))
+                .height(styles.sliderTrackHeight)
+                .clip(RoundedCornerShape(styles.sliderTrackCornerRadius))
                 .background(colors.fill),
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth(fraction)
-                    .height(4.dp)
+                    .height(styles.sliderTrackHeight)
                     .background(if (enabled) colors.accent else colors.tertiaryLabel),
             )
         }
@@ -84,11 +84,11 @@ fun Slider(
         Box(
             modifier = Modifier
                 .offset { IntOffset((fraction * travel).roundToInt(), 0) }
-                .size(28.dp)
+                .size(styles.sliderThumbSize)
                 .then(dragModifier)
                 .shadow(2.dp, CircleShape)
                 .clip(CircleShape)
-                .background(Color.White),
+                .background(colors.systemBackground),
         )
     }
 }

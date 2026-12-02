@@ -31,6 +31,7 @@ fun TabRow(
         impl(TabRowParams(tabs, selectedIndex, onSelect, modifier, colors))
         return
     }
+    val styles = AppleWidgetsTheme.componentStyles
     Column(modifier = modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth()) {
             tabs.forEachIndexed { index, title ->
@@ -51,14 +52,20 @@ fun TabRow(
                 }
             }
         }
-        Box(Modifier.fillMaxWidth().height(0.5.dp).background(colors.dividerColor))
+        Box(Modifier.fillMaxWidth().height(styles.dividerThickness).background(colors.dividerColor))
         Row(Modifier.fillMaxWidth()) {
             tabs.forEachIndexed { index, _ ->
                 Box(
                     modifier = Modifier
                         .weight(1f)
-                        .height(2.dp)
-                        .background(if (index == selectedIndex) colors.indicatorColor else Color.Transparent),
+                        .height(styles.indicatorHeight)
+                        .background(
+                            if (index == selectedIndex) {
+                                colors.indicatorColor
+                            } else {
+                                colors.indicatorColor.copy(alpha = 0f)
+                            },
+                        ),
                 )
             }
         }

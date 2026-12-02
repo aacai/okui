@@ -2,6 +2,7 @@ package zhiqiu.applewidgets.kmp.preference
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.NonRestartableComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -16,17 +17,18 @@ import zhiqiu.applewidgets.kmp.overlay.DropdownMenuItem
  * 高级选择器设置行：点击弹出 [DropdownMenu]（支持勾选态）。
  */
 @Composable
+@NonRestartableComposable
 fun SpinnerPreference(
-    title: String,
+    onSelect: (Int) -> Unit,
     options: List<String>,
     selectedIndex: Int,
-    onSelect: (Int) -> Unit,
+    title: String,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     titleColor: BasicComponentColors = BasicComponentDefaults.titleColor(),
     summary: String? = null,
     summaryColor: BasicComponentColors = BasicComponentDefaults.summaryColor(),
     insideMargin: PaddingValues = BasicComponentDefaults.InsideMargin,
-    enabled: Boolean = true,
 ) {
     var expanded by remember { mutableStateOf(false) }
     ArrowPreference(

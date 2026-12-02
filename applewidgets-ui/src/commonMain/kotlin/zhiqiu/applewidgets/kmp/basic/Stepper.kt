@@ -43,7 +43,8 @@ fun Stepper(
     }
     val canDec = enabled && value > valueRange.first
     val canInc = enabled && value < valueRange.last
-    val shape = RoundedCornerShape(StepperDefaults.CornerRadius)
+    val styles = AppleWidgetsTheme.componentStyles
+    val shape = styles.stepperShape
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
         if (showValue) {
             Text(
@@ -51,14 +52,14 @@ fun Stepper(
                 style = AppleWidgetsTheme.textStyles.body,
                 color = if (enabled) colors.contentColor else colors.disabledContentColor,
                 textAlign = TextAlign.End,
-                modifier = Modifier.width(44.dp).padding(end = 10.dp),
+                modifier = Modifier.width(styles.stepperValueWidth).padding(end = 10.dp),
             )
         }
         Row(
             modifier = Modifier
                 .clip(shape)
                 .background(colors.containerColor)
-                .border(0.5.dp, colors.borderColor, shape),
+                .border(styles.dividerThickness, colors.borderColor, shape),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             StepperGlyph(
@@ -69,8 +70,8 @@ fun Stepper(
             )
             Box(
                 Modifier
-                    .width(0.5.dp)
-                    .height(28.dp)
+                    .width(styles.dividerThickness)
+                    .height(styles.stepperControlHeight)
                     .background(colors.borderColor),
             )
             StepperGlyph(
@@ -90,9 +91,10 @@ private fun StepperGlyph(
     colors: StepperColors,
     onClick: () -> Unit,
 ) {
+    val styles = AppleWidgetsTheme.componentStyles
     Box(
         modifier = Modifier
-            .defaultMinSize(minWidth = 44.dp, minHeight = 32.dp)
+            .defaultMinSize(minWidth = styles.stepperValueWidth, minHeight = styles.controlMinHeight)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {

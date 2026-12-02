@@ -128,12 +128,19 @@ OinkTheme                  ← 皮肤：包装 AppleWidgetsTheme，注入 Oink �
 
 ## Adding a Component Checklist
 
+0. 先读 `COMPONENT_RULES.md`（执行细则）与 `checklist.md`（当前进度），按 miuix 基线对齐
 1. 源码：`basic/` 或 `preference/` 或 `macos/`
-2. 遵循参数顺序 + Defaults + Colors
+2. 遵循参数顺序 + Defaults + Colors + 令牌收口
 3. Gallery：`shared/.../component/{Name}Section.kt`
-4. 主页注册 Section
-5. `./gradlew :applewidgets-ui:compileKotlinJvm :shared:compileKotlinJvm`
-6. Desktop 目视确认默认态 / 变体 / disabled
+4. 主页注册 Section，展示默认态 / 变体 / disabled
+5. `./gradlew :applewidgets-ui:compileKotlinJvm :oink:compileKotlinJvm :shared:compileKotlinJvm`
+6. `./gradlew :applewidgets-ui:compileKotlinIosArm64 :oink:compileKotlinIosArm64`
+7. Desktop 目视确认；回填 `checklist.md`
+
+## 规范对齐执行细则
+
+`COMPONENT_RULES.md` 是本文的执行细则：包含参数模板、令牌映射、触觉/浮层/Oink/Gallery/测试的硬规则、扫描→修改→编译→回填流程，以及给 AI 的提示词模板。  
+任何新增、重构、规范对齐任务必须先读它；进度以 `checklist.md` 为准，冲突时以本文架构约束为准。
 
 ## Git Commit Style
 

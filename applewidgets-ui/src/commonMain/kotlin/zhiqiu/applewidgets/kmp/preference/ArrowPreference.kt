@@ -18,9 +18,10 @@ import zhiqiu.applewidgets.kmp.theme.AppleWidgetsTheme
 @Composable
 @NonRestartableComposable
 fun ArrowPreference(
-    title: String,
     onClick: () -> Unit,
+    title: String,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     titleColor: BasicComponentColors = BasicComponentDefaults.titleColor(),
     summary: String? = null,
     summaryColor: BasicComponentColors = BasicComponentDefaults.summaryColor(),
@@ -28,7 +29,6 @@ fun ArrowPreference(
     startAction: @Composable (() -> Unit)? = null,
     endActions: @Composable (RowScope.() -> Unit)? = null,
     insideMargin: PaddingValues = BasicComponentDefaults.InsideMargin,
-    enabled: Boolean = true,
 ) {
     val tertiary = AppleWidgetsTheme.colorScheme.tertiaryLabel
     val secondary = AppleWidgetsTheme.colorScheme.secondaryLabel

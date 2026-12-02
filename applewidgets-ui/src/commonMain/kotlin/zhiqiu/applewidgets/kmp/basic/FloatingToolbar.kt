@@ -24,8 +24,8 @@ fun FloatingToolbar(
 ) {
     Row(
         modifier = modifier
-            .shadow(8.dp, RoundedCornerShape(16.dp))
-            .clip(RoundedCornerShape(16.dp))
+            .shadow(8.dp, AppleWidgetsTheme.componentStyles.floatingToolbarShape)
+            .clip(AppleWidgetsTheme.componentStyles.floatingToolbarShape)
             .background(colors.containerColor)
             .padding(horizontal = 10.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,

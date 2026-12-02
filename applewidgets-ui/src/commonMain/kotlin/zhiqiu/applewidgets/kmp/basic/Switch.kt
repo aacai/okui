@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
@@ -42,6 +41,7 @@ fun Switch(
     }
     val currentOnCheckedChange by rememberUpdatedState(onCheckedChange)
     val haptic = LocalHapticFeedback.current
+    val styles = AppleWidgetsTheme.componentStyles
     val trackColor by animateColorAsState(
         targetValue = when {
             checked -> colors.checkedTrackColor(enabled)
@@ -72,15 +72,15 @@ fun Switch(
     Box(
         modifier = modifier
             .then(toggleModifier)
-            .size(width = SwitchDefaults.Width, height = SwitchDefaults.Height)
-            .clip(RoundedCornerShape(16.dp))
+            .size(width = styles.switchWidth, height = styles.switchHeight)
+            .clip(styles.switchShape)
             .background(trackColor),
         contentAlignment = Alignment.CenterStart,
     ) {
         Box(
             modifier = Modifier
                 .offset(x = thumbOffset)
-                .size(SwitchDefaults.ThumbSize)
+                .size(styles.switchThumbSize)
                 .shadow(2.dp, CircleShape)
                 .clip(CircleShape)
                 .background(thumbColor),
@@ -99,9 +99,9 @@ object SwitchDefaults {
         uncheckedTrackColor: Color = AppleWidgetsTheme.colorScheme.switchTrackOff,
         disabledCheckedTrackColor: Color = AppleWidgetsTheme.colorScheme.switchTrackOn.copy(alpha = 0.4f),
         disabledUncheckedTrackColor: Color = AppleWidgetsTheme.colorScheme.switchTrackOff.copy(alpha = 0.5f),
-        checkedThumbColor: Color = Color.White,
-        uncheckedThumbColor: Color = Color.White,
-        disabledThumbColor: Color = Color.White.copy(alpha = 0.9f),
+        checkedThumbColor: Color = AppleWidgetsTheme.colorScheme.systemBackground,
+        uncheckedThumbColor: Color = AppleWidgetsTheme.colorScheme.systemBackground,
+        disabledThumbColor: Color = AppleWidgetsTheme.colorScheme.systemBackground.copy(alpha = 0.9f),
     ): SwitchColors = SwitchColors(
         checkedTrackColor = checkedTrackColor,
         uncheckedTrackColor = uncheckedTrackColor,

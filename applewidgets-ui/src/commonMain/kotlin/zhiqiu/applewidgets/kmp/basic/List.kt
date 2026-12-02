@@ -42,7 +42,7 @@ enum class ListStyle {
 data class SwipeAction(
     val title: String,
     val containerColor: Color,
-    val contentColor: Color = Color.White,
+    val contentColor: Color? = null,
     val onClick: () -> Unit,
 )
 
@@ -59,7 +59,7 @@ fun AppleList(
                 modifier = modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp)
-                    .clip(RoundedCornerShape(10.dp))
+                    .clip(AppleWidgetsTheme.componentStyles.listShape)
                     .background(colors.secondarySystemGroupedBackground),
                 content = content,
             )
@@ -105,7 +105,7 @@ fun SwipeableListRow(
                 trailingActions.forEach { action ->
                     Box(
                         modifier = Modifier
-                            .width(72.dp)
+                            .width(AppleWidgetsTheme.componentStyles.navigationItemWidth)
                             .fillMaxHeight()
                             .background(action.containerColor)
                             .clickable {
@@ -114,7 +114,11 @@ fun SwipeableListRow(
                             },
                         contentAlignment = Alignment.Center,
                     ) {
-                        Text(action.title, color = action.contentColor, style = AppleWidgetsTheme.textStyles.footnote)
+                        Text(
+                            text = action.title,
+                            color = action.contentColor ?: AppleWidgetsTheme.colorScheme.onAccent,
+                            style = AppleWidgetsTheme.textStyles.footnote,
+                        )
                     }
                 }
             }

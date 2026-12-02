@@ -86,7 +86,7 @@ fun OinkBreadcrumb(
                 modifier = if (clickable) {
                     Modifier
                         .hoverable(interaction)
-                        .clickable(interactionSource = interaction, indication = null) { onItemClick?.invoke(index) }
+                        .clickable(interactionSource = interaction, indication = null) { onItemClick(index) }
                 } else {
                     Modifier
                 },

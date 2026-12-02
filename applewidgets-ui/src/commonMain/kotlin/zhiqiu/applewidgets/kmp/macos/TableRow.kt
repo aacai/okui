@@ -39,7 +39,7 @@ fun TableRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .background(if (selected) colors.accent.copy(alpha = 0.18f) else androidx.compose.ui.graphics.Color.Transparent)
+            .background(if (selected) colors.accent.copy(alpha = 0.18f) else colors.accent.copy(alpha = 0f))
             .clickable(onClick = onClick)
             .padding(horizontal = 10.dp, vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically,

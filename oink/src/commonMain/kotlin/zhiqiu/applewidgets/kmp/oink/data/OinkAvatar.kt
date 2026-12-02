@@ -186,7 +186,7 @@ fun OinkRating(
                             Modifier
                                 .hoverable(interaction)
                                 .clickable(interactionSource = interaction, indication = null) {
-                                    onValueChange?.invoke(i + 1)
+                                    onValueChange(i + 1)
                                 }
                         } else {
                             Modifier

@@ -33,6 +33,7 @@ fun TitleBar(
     trailing: @Composable RowScope.() -> Unit = {},
 ) {
     val colors = AppleWidgetsTheme.colorScheme
+    val styles = AppleWidgetsTheme.componentStyles
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -41,7 +42,7 @@ fun TitleBar(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(38.dp)
+                .height(styles.macOSTitleBarHeight)
                 .padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -65,9 +66,16 @@ fun TitleBar(
     }
 }
 
+/**
+ * 交通灯红/黄/绿是 macOS 平台品牌语义常量，不属于应用主题色板。
+ * 按 COMPONENT_RULES.md 3.4 的允许例外保留字面量；尺寸仍走主题令牌。
+ */
 @Composable
 fun TrafficLights(modifier: Modifier = Modifier) {
-    Row(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         TrafficLightDot(Color(0xFFFF5F57))
         TrafficLightDot(Color(0xFFFEBC2E))
         TrafficLightDot(Color(0xFF28C840))
@@ -76,9 +84,10 @@ fun TrafficLights(modifier: Modifier = Modifier) {
 
 @Composable
 private fun TrafficLightDot(color: Color) {
+    val styles = AppleWidgetsTheme.componentStyles
     Box(
         modifier = Modifier
-            .size(12.dp)
+            .size(styles.macOSTrafficLightSize)
             .clip(CircleShape)
             .background(color),
     )

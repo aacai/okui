@@ -12,12 +12,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import zhiqiu.applewidgets.kmp.platform.performToggleHaptic
 import zhiqiu.applewidgets.kmp.theme.AppleWidgetsTheme
 
 @Composable
@@ -33,15 +36,21 @@ fun RadioButton(
         impl(RadioButtonParams(selected, onClick, modifier, enabled, colors))
         return
     }
+    val currentOnClick by rememberUpdatedState(onClick)
+    val haptic = LocalHapticFeedback.current
+    val styles = AppleWidgetsTheme.componentStyles
     val border by animateColorAsState(
         if (selected) colors.selectedColor(enabled) else colors.unselectedBorderColor(enabled),
     )
-    val selectable = if (onClick != null) {
+    val selectable = if (currentOnClick != null) {
         Modifier.selectable(
             selected = selected,
             enabled = enabled,
             role = Role.RadioButton,
-            onClick = onClick,
+            onClick = {
+                haptic.performToggleHaptic(on = true)
+                currentOnClick?.invoke()
+            },
         )
     } else {
         Modifier
@@ -49,16 +58,16 @@ fun RadioButton(
     Box(
         modifier = modifier
             .then(selectable)
-            .size(RadioButtonDefaults.Size)
+            .size(styles.radioButtonSize)
             .clip(CircleShape)
-            .border(1.5.dp, border, CircleShape)
+            .border(styles.radioButtonBorderWidth, border, CircleShape)
             .background(colors.containerColor),
         contentAlignment = Alignment.Center,
     ) {
         if (selected) {
             Box(
                 modifier = Modifier
-                    .size(10.dp)
+                    .size(styles.radioButtonDotSize)
                     .clip(CircleShape)
                     .background(colors.selectedColor(enabled)),
             )

@@ -25,7 +25,7 @@ fun NavigationRail(
     val colors = AppleWidgetsTheme.colorScheme
     Column(
         modifier = modifier
-            .width(72.dp)
+            .width(AppleWidgetsTheme.componentStyles.navigationItemWidth)
             .fillMaxHeight()
             .background(colors.secondarySystemBackground)
             .padding(vertical = 12.dp),

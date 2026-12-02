@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -77,12 +76,13 @@ fun SidebarItem(
     badge: String? = null,
 ) {
     val colors = AppleWidgetsTheme.colorScheme
-    val bg = if (selected) colors.accent else androidx.compose.ui.graphics.Color.Transparent
+    val styles = AppleWidgetsTheme.componentStyles
+    val bg = if (selected) colors.accent else colors.systemBackground.copy(alpha = 0f)
     val fg = if (selected) colors.onAccent else colors.label
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(6.dp))
+            .clip(styles.macOSControlShape)
             .background(bg)
             .clickable(onClick = onClick)
             .padding(horizontal = 10.dp, vertical = 6.dp),

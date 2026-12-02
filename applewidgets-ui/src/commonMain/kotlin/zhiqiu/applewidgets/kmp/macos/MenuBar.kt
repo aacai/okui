@@ -33,10 +33,11 @@ fun MenuBar(
     modifier: Modifier = Modifier,
 ) {
     val colors = AppleWidgetsTheme.colorScheme
+    val styles = AppleWidgetsTheme.componentStyles
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(28.dp)
+            .height(styles.macOSMenuBarHeight)
             .background(colors.secondarySystemBackground)
             .padding(horizontal = 8.dp),
         verticalAlignment = Alignment.CenterVertically,

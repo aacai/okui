@@ -39,7 +39,7 @@ fun NavigationBar(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(44.dp)
+                .height(AppleWidgetsTheme.componentStyles.navigationBarHeight)
                 .padding(horizontal = 8.dp),
         ) {
             Row(

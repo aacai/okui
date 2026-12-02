@@ -180,7 +180,7 @@ fun NumberPicker(
                 .height(itemHeight)
                 .background(
                     AppleWidgetsTheme.colorScheme.tertiaryFill,
-                    RoundedCornerShape(8.dp),
+                    AppleWidgetsTheme.componentStyles.numberPickerShape,
                 ),
         )
 

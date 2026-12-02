@@ -13,10 +13,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.dp
 import zhiqiu.applewidgets.kmp.theme.AppleWidgetsTheme
 
 @Composable
@@ -28,12 +26,13 @@ fun RangeSlider(
     enabled: Boolean = true,
 ) {
     val colors = AppleWidgetsTheme.colorScheme
+    val styles = AppleWidgetsTheme.componentStyles
     val density = LocalDensity.current
     var activeThumb by remember { mutableStateOf<Thumb?>(null) }
 
-    BoxWithConstraints(modifier = modifier.fillMaxWidth().height(44.dp)) {
+    BoxWithConstraints(modifier = modifier.fillMaxWidth().height(styles.sliderHeight)) {
         val widthPx = with(density) { maxWidth.toPx() }
-        val thumbR = with(density) { 14.dp.toPx() }
+        val thumbR = with(density) { (styles.sliderThumbSize / 2).toPx() }
         val travel = (widthPx - thumbR * 2).coerceAtLeast(1f)
 
         fun toFraction(v: Float): Float =
@@ -48,7 +47,7 @@ fun RangeSlider(
         Canvas(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(44.dp)
+                .height(styles.sliderHeight)
                 .then(
                     if (enabled) {
                         Modifier.pointerInput(value, valueRange) {
@@ -81,31 +80,37 @@ fun RangeSlider(
                 ),
         ) {
             val cy = size.height / 2
-            val trackH = 4.dp.toPx()
+            val trackH = styles.sliderTrackHeight.toPx()
+            val trackCorner = androidx.compose.ui.geometry.CornerRadius(
+                styles.sliderTrackCornerRadius.toPx(),
+            )
             drawRoundRect(
                 color = colors.fill,
                 topLeft = Offset(thumbR, cy - trackH / 2),
                 size = Size(travel, trackH),
-                cornerRadius = androidx.compose.ui.geometry.CornerRadius(2.dp.toPx()),
+                cornerRadius = trackCorner,
             )
             val accent = if (enabled) colors.accent else colors.tertiaryLabel
             drawRoundRect(
                 color = accent,
                 topLeft = Offset(thumbR + startF * travel, cy - trackH / 2),
                 size = Size((endF - startF) * travel, trackH),
-                cornerRadius = androidx.compose.ui.geometry.CornerRadius(2.dp.toPx()),
+                cornerRadius = trackCorner,
             )
             fun drawThumb(f: Float) {
+                val center = Offset(thumbR + f * travel, cy)
                 drawCircle(
-                    color = Color.White,
+                    color = colors.systemBackground,
                     radius = thumbR,
-                    center = Offset(thumbR + f * travel, cy),
+                    center = center,
                 )
                 drawCircle(
-                    color = Color(0x22000000),
+                    color = colors.tertiaryLabel.copy(alpha = 0.25f),
                     radius = thumbR,
-                    center = Offset(thumbR + f * travel, cy),
-                    style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.dp.toPx()),
+                    center = center,
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(
+                        width = with(density) { styles.sliderThumbBorderWidth.toPx() },
+                    ),
                 )
             }
             drawThumb(startF)

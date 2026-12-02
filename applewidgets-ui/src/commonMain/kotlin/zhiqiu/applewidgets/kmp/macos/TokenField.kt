@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -39,7 +38,7 @@ fun TokenField(
 ) {
     var draft by remember { mutableStateOf("") }
     val colors = AppleWidgetsTheme.colorScheme
-    val shape = RoundedCornerShape(6.dp)
+    val styles = AppleWidgetsTheme.componentStyles
 
     fun commit() {
         val t = draft.trim()
@@ -52,10 +51,10 @@ fun TokenField(
     FlowRow(
         modifier = modifier
             .fillMaxWidth()
-            .defaultMinSize(minHeight = 32.dp)
-            .clip(shape)
+            .defaultMinSize(minHeight = styles.macOSTokenFieldMinHeight)
+            .clip(styles.macOSControlShape)
             .background(colors.tertiaryFill)
-            .border(0.5.dp, colors.separator, shape)
+            .border(0.5.dp, colors.separator, styles.macOSControlShape)
             .padding(6.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -63,7 +62,7 @@ fun TokenField(
         tokens.forEach { token ->
             Box(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(4.dp))
+                    .clip(styles.macOSTokenShape)
                     .background(colors.secondaryFill)
                     .clickable(enabled = enabled) {
                         onTokensChange(tokens - token)
@@ -84,7 +83,7 @@ fun TokenField(
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { commit() }),
             modifier = Modifier
-                .defaultMinSize(minWidth = 72.dp)
+                .defaultMinSize(minWidth = styles.macOSTokenFieldMinInputWidth)
                 .padding(vertical = 4.dp),
             decorationBox = { inner ->
                 Box {

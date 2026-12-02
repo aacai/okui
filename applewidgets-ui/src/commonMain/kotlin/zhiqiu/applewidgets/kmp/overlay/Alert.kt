@@ -34,11 +34,11 @@ enum class AlertActionRole {
 
 @Composable
 fun Alert(
-    title: String,
-    message: String? = null,
-    actions: List<AlertAction>,
     onDismissRequest: () -> Unit,
+    title: String,
+    actions: List<AlertAction>,
     modifier: Modifier = Modifier,
+    message: String? = null,
 ) {
     val impl = LocalAlertImpl.current
     if (impl != null) {

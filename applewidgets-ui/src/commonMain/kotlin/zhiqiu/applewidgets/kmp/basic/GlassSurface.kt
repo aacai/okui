@@ -48,9 +48,9 @@ object GlassSurfaceDefaults {
     @Composable
     fun colors(
         containerColor: Color = if (AppleWidgetsTheme.isDark) {
-            Color.White.copy(alpha = 0.12f)
+            AppleWidgetsTheme.colorScheme.onAccent.copy(alpha = 0.12f)
         } else {
-            Color.White.copy(alpha = 0.72f)
+            AppleWidgetsTheme.colorScheme.onAccent.copy(alpha = 0.72f)
         },
         borderColor: Color = AppleWidgetsTheme.colorScheme.separator,
     ): GlassSurfaceColors = GlassSurfaceColors(containerColor, borderColor)

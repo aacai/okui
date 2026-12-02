@@ -47,8 +47,12 @@ import zhiqiu.app.component.otherSection
 import zhiqiu.app.component.pickerViewSection
 import zhiqiu.app.component.progressIndicatorSection
 import zhiqiu.app.component.radioButtonSection
+import zhiqiu.app.component.rangeSliderPreferenceSection
+import zhiqiu.app.component.richTooltipBoxSection
+import zhiqiu.app.component.scrollBarSection
 import zhiqiu.app.component.searchBarSection
 import zhiqiu.app.component.sliderSection
+import zhiqiu.app.component.snackbarHostSection
 import zhiqiu.app.component.snackbarSection
 import zhiqiu.app.component.spinnerSection
 import zhiqiu.app.component.switchSection
@@ -150,12 +154,16 @@ fun App(
                     dropdownSection()
                     spinnerSection()
                     snackbarSection(onShowToast = { toastMessage = it })
+                    snackbarHostSection()
                     textFieldSection()
                     progressIndicatorSection()
                     pickerViewSection()
                     sliderSection()
+                    rangeSliderPreferenceSection()
+                    scrollBarSection()
                     cardSection()
                     tooltipSection()
+                    richTooltipBoxSection()
                     badgeSection()
                     numberPickerSection()
                     colorPickerSection()

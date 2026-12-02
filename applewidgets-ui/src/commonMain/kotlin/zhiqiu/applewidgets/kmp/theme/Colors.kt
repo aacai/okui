@@ -39,6 +39,8 @@ class Colors(
     switchTrackOff: Color,
     switchTrackOn: Color,
     windowDimming: Color,
+    macOSControlBackground: Color,
+    macOSControlBorder: Color,
 ) {
     var accent by mutableStateOf(accent, structuralEqualityPolicy())
         internal set
@@ -92,6 +94,10 @@ class Colors(
         internal set
     var windowDimming by mutableStateOf(windowDimming, structuralEqualityPolicy())
         internal set
+    var macOSControlBackground by mutableStateOf(macOSControlBackground, structuralEqualityPolicy())
+        internal set
+    var macOSControlBorder by mutableStateOf(macOSControlBorder, structuralEqualityPolicy())
+        internal set
 
     fun copy(
         accent: Color = this.accent,
@@ -120,12 +126,15 @@ class Colors(
         switchTrackOff: Color = this.switchTrackOff,
         switchTrackOn: Color = this.switchTrackOn,
         windowDimming: Color = this.windowDimming,
+        macOSControlBackground: Color = this.macOSControlBackground,
+        macOSControlBorder: Color = this.macOSControlBorder,
     ): Colors = Colors(
         accent, onAccent, label, secondaryLabel, tertiaryLabel, quaternaryLabel, placeholderText,
         systemBackground, secondarySystemBackground, tertiarySystemBackground,
         systemGroupedBackground, secondarySystemGroupedBackground, tertiarySystemGroupedBackground,
         fill, secondaryFill, tertiaryFill, quaternaryFill,
         separator, opaqueSeparator, link, destructive, success, warning, switchTrackOff, switchTrackOn, windowDimming,
+        macOSControlBackground, macOSControlBorder,
     )
 
     fun updateColorsFrom(other: Colors) {
@@ -155,6 +164,8 @@ class Colors(
         switchTrackOff = other.switchTrackOff
         switchTrackOn = other.switchTrackOn
         windowDimming = other.windowDimming
+        macOSControlBackground = other.macOSControlBackground
+        macOSControlBorder = other.macOSControlBorder
     }
 }
 
@@ -187,6 +198,8 @@ fun lightColorScheme(
     switchTrackOff = Color(0xFFE9E9EB),
     switchTrackOn = Color(0xFF34C759),
     windowDimming = Color(0x66000000),
+    macOSControlBackground = Color(0xFFF6F6F6),
+    macOSControlBorder = Color(0xFFC6C6C8),
 )
 
 fun darkColorScheme(
@@ -218,6 +231,8 @@ fun darkColorScheme(
     switchTrackOff = Color(0xFF39393D),
     switchTrackOn = Color(0xFF30D158),
     windowDimming = Color(0x99000000),
+    macOSControlBackground = Color(0xFF3A3A3C),
+    macOSControlBorder = Color(0xFF545458),
 )
 
 val LocalColors = staticCompositionLocalOf { lightColorScheme() }

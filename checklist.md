@@ -340,3 +340,96 @@
 - [x] 本文件第 4.2 节 4 项已转为“已完成”，剩余 P1/P2 项待推进
 
 > 本文件是“对齐账本”，不是一次性报告。每次新增/重构组件后，请同步更新第 2、3、4、5、8 节。
+
+---
+
+## 10. 基础属性补齐 Checklist（OinkText 及其他控件）
+
+### 10.1 原则
+
+1. **基础属性不是高级特性**：文本控件的 `fontWeight`/`fontSize`/`textAlign`/`maxLines`/`minLines`/`overflow`/`softWrap`/`style`，按钮的 `enabled`/`shape`/`colors` 等，属于组件的“基本表达能力”，不能因为皮肤实现而缺失。
+2. **组件库与皮肤的同名控件属性应对齐**：`applewidgets-ui.Text` 有的能力，`OinkText` 也必须有；差异只能体现在默认值和令牌，不能体现在“有没有这个参数”。
+3. **合并样式而不是覆盖样式**：用 `style.merge(TextStyle(...))`，保留 `style` 中未显式传入的字号、行高、字距等；不要用 `style.copy(...)` 把调用方样式覆盖掉。
+4. **参数顺序仍按 `COMPONENT_RULES.md`**：回调 → `modifier` → Boolean → 视觉参数 → content；新增基础属性放在视觉参数区。
+5. **补齐后必须更新 Gallery**：用 Section 展示新增属性的实际效果（如粗体、字号、对齐、多行）。
+
+### 10.2 本次范围
+
+| 项 | 现状 | 目标 | 状态 |
+|---|---|---|---|
+| `OinkText.fontWeight` | [缺失] 无法设粗体，调用方只能 `style.copy(fontWeight=...)` | 新增 `fontWeight: FontWeight? = null`，与 apple `Text` 对齐 | [已完成] |
+| `OinkText.fontSize` | [缺失] | 新增 `fontSize: TextUnit = TextUnit.Unspecified` | [已完成] |
+| `OinkText.minLines` | [缺失] | 新增 `minLines: Int = 1` | [已完成] |
+| `OinkText.onTextLayout` | [缺失] | 新增 `onTextLayout: ((TextLayoutResult) -> Unit)? = null` | [已完成] |
+| `OinkText` 样式合并 | `style.copy(...)` 会覆盖部分 style 语义 | 改为 `style.merge(TextStyle(...))` | [已完成] |
+| `OinkText` 参数顺序 | `style` 位于 `color` 之后、布尔参数之前 | 与 apple `Text` 对齐：`color → fontSize → fontWeight → textAlign → overflow → softWrap → maxLines → minLines → onTextLayout → style` | [已完成] |
+| `OinkText` Gallery | 无专门属性演示 | 在 `OinkSection` 展示粗体、字号、对齐、单行 | [已完成] |
+| `OinkButton` 形状/尺寸 | [缺失] 固定 `CircleShape` + `size.height` | 新增 `shape`/`minWidth`/`minHeight` 可空覆盖，两个重载均透传 | [已完成] |
+| `OinkSwitch` 回调 | [缺失] 回调非空 | 改为 `((Boolean) -> Unit)?`，与 apple `Switch` 对齐 | [已完成] |
+| `OinkTextField` `readOnly`/`textStyle` | [缺失] | 新增并透传 `BasicTextField`；`OinkTextFieldImpl` 同步映射 | [已完成] |
+| `OinkBadge`/`OinkIcon` | 与 apple 同族能力基本一致 | 保持现状；无需新增基础属性 | [已完成] |
+| `App.kt` `Greeting` | [缺失] 基线引用了不存在的 `Greeting` | 改为字面量 `aboutSummary = "AppleWidgets · Oink"`，消除编译错误 | [已完成] |
+
+### 10.3 审计方法
+
+1. 列出 applewidgets-ui 同名控件的公开参数。
+2. 列出 oink 同名控件的公开参数。
+3. 差集即为“基础属性缺口”；只补通用表达能力，不把平台专属能力硬塞进组件。
+4. 每个改动都要有 Gallery 或测试覆盖。
+
+### 10.4 验收
+
+- `./gradlew :applewidgets-ui:compileKotlinJvm :oink:compileKotlinJvm :shared:compileKotlinJvm --console=plain`
+- `./gradlew :applewidgets-ui:jvmTest :applewidgets-ui:compileKotlinIosArm64 :oink:compileKotlinIosArm64 --console=plain`
+- IDE lint 0 error / 0 warning
+- 本节状态由 `[已完成]` 回填为 `[已完成]` 或 `[部分]`
+- 2026-12-02 验收：上述两条命令均 BUILD SUCCESSFUL；24 个测试通过；0 warning；IDE lint 0 error / 0 warning
+
+---
+
+## 11. Compose 基础组件基础属性全量补齐 Checklist
+
+### 11.1 审计口径
+
+对照 `miuix-ui/basic` 与 Compose/Material3 通行惯例，只补“基础表达能力”：`modifier`、`enabled`、`shape`、`colors`、`interactionSource`、`role`、文本属性、步长/提交回调、只读态等。平台专属或主观审美差异不算缺口。
+
+### 11.2 高优先级缺口（全量补齐）
+
+| 组件 | 缺失属性 | 状态 |
+|---|---|---|
+| `IconButton` | `interactionSource`、`colors`、`shape` | [已完成] |
+| `Switch` | `interactionSource` | [已完成] |
+| `Checkbox` | `colors`、`interactionSource` | [已完成] |
+| `RadioButton` | `interactionSource` | [已完成] |
+| `Slider` | `colors`、`steps`、`onValueChangeFinished` | [已完成] |
+| `RangeSlider` | `colors`、`steps`、`onValueChangeFinished` | [已完成] |
+| `TextField` | `colors`、`interactionSource`、`shape`、`onTextLayout` | [已完成] |
+| `SegmentedControl` | `colors`、`enabled` | [已完成] |
+| `ProgressView` / `LinearProgressView` | `colors` | [已完成] |
+| `Card` | `onClick`、`enabled` | [已完成] |
+| `Badge` | `contentColor` | [已完成] |
+| `Separator` | `thickness` | [已完成] |
+
+### 11.3 中优先级缺口（一并补齐）
+
+| 组件 | 缺失属性 | 状态 |
+|---|---|---|
+| `Button(text)` 重载 | `shape`、`interactionSource`、`insideMargin` | [已完成] |
+| `SearchBar` | `readOnly`、`textStyle` | [已完成] |
+| `TextEditor` | `readOnly` | [已完成] |
+| `TabRow` | `enabled` | [已完成] |
+| `Stepper` | `step` | [已完成] |
+
+### 11.4 约束
+
+1. 所有新增属性必须走主题令牌或 `XxxDefaults`，不在组件里写死。
+2. 有 `LocalXxxImpl` 的组件必须同步更新 `XxxParams` 和 `OinkOverrides.kt` 适配函数，避免 Oink 主题丢属性。
+3. 参数顺序按 `COMPONENT_RULES.md`：回调 → `modifier` → `enabled` → 视觉参数 → content。
+4. 更新 Gallery 或测试，验证新属性可用。
+5. 完成后执行第 10.4 节验收命令，并补一条本节验收记录。
+
+### 11.5 验收与已知边界
+
+- 2026-12-02 验收：JVM 三模块 + iOS arm64 两模块编译通过，24 个测试通过，0 warning；IDE lint 0 error / 0 warning。
+- 新增 `BasicPropertiesSection` 演示 `IconButton`/`Slider`/`ProgressView`/`Card`/`Badge`/`Separator`/`Stepper`/`Checkbox`/`TabRow` 的新属性。
+- 边界：所有新属性都已进入对应 `XxxParams`，`OinkOverrides.kt` 已同步；但 Oink 自有实现尚未消费全部新属性（如 `colors`/`steps`），这部分随“Oink 薄委托收敛”继续处理。组件库 API 层不再缺基础属性。

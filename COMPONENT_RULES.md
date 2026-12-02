@@ -113,6 +113,7 @@ fun ComponentName(
 - [必须] 需要换肤的控件定义 `XxxParams` + `LocalXxxImpl`，组件体第一件事查槽。
 - [必须] Oink 侧只写薄适配函数：`XxxParams` → `OinkXxx`，并在 `oink/theme/OinkOverrides.kt:ProvideOinkComponents` 注入。
 - [必须] 新增槽时同步更新 `AGENTS.md` 的覆盖清单和 `OinkOverrides.kt`。
+- [必须] 皮肤侧同名控件必须对齐组件库同名控件的基础属性（如 `Text` 的 `fontWeight`/`fontSize`/`minLines`/`onTextLayout`、`Button` 的 `shape`/`minWidth`/`minHeight`、`Switch` 的可空回调、`TextField` 的 `readOnly`/`textStyle`）；差异只能体现在默认值和令牌，不能体现在“有没有这个参数”。
 - [禁止] 在 Oink 侧复制动画、状态机、手势逻辑；这些属于 `applewidgets-ui` 能力层。
 - [当前欠账] Oink 除 `OinkButton`/`OinkIconButton` 外仍大量自实现，后续按本条逐步收敛。
 

@@ -102,9 +102,10 @@ internal fun ProvideOinkComponents(content: @Composable () -> Unit) {
 internal fun OinkSwitchImpl(params: SwitchParams) {
     OinkSwitch(
         checked = params.checked,
-        onCheckedChange = { params.onCheckedChange?.invoke(it) },
+        onCheckedChange = params.onCheckedChange,
         modifier = params.modifier,
         enabled = params.enabled,
+        interactionSource = params.interactionSource,
     )
 }
 
@@ -146,9 +147,11 @@ internal fun OinkTextFieldImpl(params: TextFieldParams) {
         onValueChange = params.onValueChange,
         modifier = params.modifier,
         enabled = params.enabled,
+        readOnly = params.readOnly,
         placeholder = params.placeholder,
         showClear = params.showClear,
         singleLine = params.singleLine,
+        textStyle = params.textStyle,
         visualTransformation = params.visualTransformation,
         keyboardOptions = params.keyboardOptions,
         keyboardActions = params.keyboardActions,

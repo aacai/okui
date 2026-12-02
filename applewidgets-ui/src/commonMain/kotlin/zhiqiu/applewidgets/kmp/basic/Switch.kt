@@ -5,6 +5,7 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
@@ -14,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,12 +35,15 @@ fun Switch(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     colors: SwitchColors = SwitchDefaults.switchColors(),
+    interactionSource: MutableInteractionSource? = null,
 ) {
     val impl = LocalSwitchImpl.current
     if (impl != null) {
-        impl(SwitchParams(checked, onCheckedChange, modifier, enabled, colors))
+        impl(SwitchParams(checked, onCheckedChange, modifier, enabled, colors, interactionSource))
         return
     }
+    @Suppress("NAME_SHADOWING")
+    val interactionSource = interactionSource ?: remember { MutableInteractionSource() }
     val currentOnCheckedChange by rememberUpdatedState(onCheckedChange)
     val haptic = LocalHapticFeedback.current
     val styles = AppleWidgetsTheme.componentStyles
@@ -59,6 +64,7 @@ fun Switch(
         Modifier.toggleable(
             value = checked,
             enabled = enabled,
+            interactionSource = interactionSource,
             role = Role.Switch,
             onValueChange = { value ->
                 haptic.performToggleHaptic(value)
@@ -147,6 +153,7 @@ data class SwitchParams(
     val modifier: Modifier,
     val enabled: Boolean,
     val colors: SwitchColors,
+    val interactionSource: MutableInteractionSource?,
 )
 
 /** 主题可替换的开关实现；null 表示使用组件库默认实现。 */

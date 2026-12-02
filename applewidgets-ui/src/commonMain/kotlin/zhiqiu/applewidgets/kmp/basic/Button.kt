@@ -211,7 +211,12 @@ fun Button(
     enabled: Boolean = true,
     style: ButtonStyle = ButtonStyle.Filled,
     state: ButtonState = ButtonState.Idle,
+    shape: Shape? = null,
+    minWidth: Dp? = null,
+    minHeight: Dp? = null,
     colors: ButtonColors = ButtonDefaults.colors(style),
+    insideMargin: PaddingValues = ButtonDefaults.InsideMargin,
+    interactionSource: MutableInteractionSource? = null,
 ) {
     Button(
         onClick = onClick,
@@ -219,7 +224,12 @@ fun Button(
         enabled = enabled,
         style = style,
         state = state,
+        shape = shape,
+        minWidth = minWidth,
+        minHeight = minHeight,
         colors = colors,
+        insideMargin = insideMargin,
+        interactionSource = interactionSource,
     ) {
         Text(
             text = text,

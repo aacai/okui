@@ -11,6 +11,7 @@ import zhiqiu.applewidgets.kmp.oink.responsive.*
 import zhiqiu.applewidgets.kmp.oink.theme.*
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,7 +20,10 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import zhiqiu.applewidgets.kmp.basic.Button
 import zhiqiu.applewidgets.kmp.basic.ButtonStyle
 import zhiqiu.applewidgets.kmp.basic.Card
@@ -80,6 +84,20 @@ private fun OinkPreviewBody(onOpen: () -> Unit) {
             OinkButton(text = "Accent", onClick = {}, variant = OinkButtonVariant.Accent)
             OinkButton(text = "Open Oink Gallery", onClick = onOpen, variant = OinkButtonVariant.Primary, leadingIcon = OinkIcons.External)
         }
+        OinkText(
+            text = "Bold 20sp · centered · max 1 line",
+            modifier = Modifier.fillMaxWidth().padding(top = 14.dp),
+            fontSize = 20.sp,
+            fontWeight = FontWeight.W700,
+            textAlign = TextAlign.Center,
+            maxLines = 1,
+        )
+        OinkButton(
+            text = "Rounded shape",
+            onClick = {},
+            modifier = Modifier.padding(top = 10.dp),
+            shape = RoundedCornerShape(10.dp),
+        )
     }
 }
 

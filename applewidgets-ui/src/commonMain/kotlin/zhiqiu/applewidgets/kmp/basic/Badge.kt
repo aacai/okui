@@ -20,10 +20,11 @@ fun Badge(
     count: Int? = null,
     modifier: Modifier = Modifier,
     color: Color = AppleWidgetsTheme.colorScheme.destructive,
+    contentColor: Color = AppleWidgetsTheme.colorScheme.onAccent,
 ) {
     val impl = LocalBadgeImpl.current
     if (impl != null) {
-        impl(BadgeParams(count, modifier, color))
+        impl(BadgeParams(count, modifier, color, contentColor))
         return
     }
     val label = when {
@@ -43,7 +44,7 @@ fun Badge(
             Text(
                 text = label,
                 style = AppleWidgetsTheme.textStyles.caption2,
-                color = AppleWidgetsTheme.colorScheme.onAccent,
+                color = contentColor,
             )
         }
     }
@@ -55,6 +56,7 @@ data class BadgeParams(
     val count: Int?,
     val modifier: Modifier,
     val color: Color,
+    val contentColor: Color,
 )
 
 /** 主题可替换的角标实现；null 表示使用组件库默认实现。 */

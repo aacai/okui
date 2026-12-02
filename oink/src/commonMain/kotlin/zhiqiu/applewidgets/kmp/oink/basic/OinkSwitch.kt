@@ -54,7 +54,7 @@ private fun geoOf(size: OinkSwitchSize): SwitchGeo = when (size) {
 @Composable
 fun OinkSwitch(
     checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
+    onCheckedChange: ((Boolean) -> Unit)?,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     size: OinkSwitchSize = OinkSwitchSize.Md,
@@ -110,7 +110,7 @@ fun OinkSwitch(
                 role = Role.Switch,
                 onClick = {
                     haptic.performToggleHaptic(!checked)
-                    onCheckedChange(!checked)
+                    onCheckedChange?.invoke(!checked)
                 },
             ),
     ) {

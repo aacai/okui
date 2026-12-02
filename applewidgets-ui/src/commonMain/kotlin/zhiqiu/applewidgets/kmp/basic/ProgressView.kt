@@ -13,8 +13,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
@@ -27,13 +29,13 @@ fun ProgressView(
     modifier: Modifier = Modifier,
     size: Dp = 28.dp,
     strokeWidth: Dp = 3.dp,
+    colors: ProgressIndicatorColors = ProgressIndicatorDefaults.colors(),
 ) {
     val impl = LocalProgressViewImpl.current
     if (impl != null) {
-        impl(ProgressViewParams(modifier, size, strokeWidth))
+        impl(ProgressViewParams(modifier, size, strokeWidth, colors))
         return
     }
-    val color = AppleWidgetsTheme.colorScheme.secondaryLabel
     val transition = rememberInfiniteTransition(label = "progress")
     val rotation by transition.animateFloat(
         initialValue = 0f,
@@ -45,7 +47,7 @@ fun ProgressView(
         val stroke = Stroke(width = strokeWidth.toPx(), cap = StrokeCap.Round)
         rotate(rotation) {
             drawArc(
-                color = color,
+                color = colors.indicatorColor,
                 startAngle = 0f,
                 sweepAngle = 270f,
                 useCenter = false,
@@ -61,24 +63,38 @@ fun ProgressView(
 fun LinearProgressView(
     progress: Float,
     modifier: Modifier = Modifier,
+    colors: ProgressIndicatorColors = ProgressIndicatorDefaults.colors(),
 ) {
     val impl = LocalLinearProgressViewImpl.current
     if (impl != null) {
-        impl(LinearProgressViewParams(progress, modifier))
+        impl(LinearProgressViewParams(progress, modifier, colors))
         return
     }
-    val colors = AppleWidgetsTheme.colorScheme
     Canvas(
         modifier = modifier.size(width = 200.dp, height = 4.dp),
     ) {
-        drawRoundRect(color = colors.fill, size = size, cornerRadius = androidx.compose.ui.geometry.CornerRadius(2.dp.toPx()))
+        drawRoundRect(color = colors.trackColor, size = size, cornerRadius = CornerRadius(2.dp.toPx()))
         drawRoundRect(
-            color = colors.accent,
+            color = colors.indicatorColor,
             size = Size(size.width * progress.coerceIn(0f, 1f), size.height),
-            cornerRadius = androidx.compose.ui.geometry.CornerRadius(2.dp.toPx()),
+            cornerRadius = CornerRadius(2.dp.toPx()),
         )
     }
 }
+
+object ProgressIndicatorDefaults {
+    @Composable
+    fun colors(
+        trackColor: Color = AppleWidgetsTheme.colorScheme.fill,
+        indicatorColor: Color = AppleWidgetsTheme.colorScheme.accent,
+    ): ProgressIndicatorColors = ProgressIndicatorColors(trackColor, indicatorColor)
+}
+
+@Immutable
+data class ProgressIndicatorColors(
+    val trackColor: Color,
+    val indicatorColor: Color,
+)
 
 /** 环形进度实现覆盖参数。 */
 @Immutable
@@ -86,6 +102,7 @@ data class ProgressViewParams(
     val modifier: Modifier,
     val size: Dp,
     val strokeWidth: Dp,
+    val colors: ProgressIndicatorColors,
 )
 
 /** 主题可替换的环形进度实现；null 表示使用组件库默认实现。 */
@@ -96,6 +113,7 @@ val LocalProgressViewImpl = compositionLocalOf<(@Composable (ProgressViewParams)
 data class LinearProgressViewParams(
     val progress: Float,
     val modifier: Modifier,
+    val colors: ProgressIndicatorColors,
 )
 
 /** 主题可替换的线性进度实现；null 表示使用组件库默认实现。 */

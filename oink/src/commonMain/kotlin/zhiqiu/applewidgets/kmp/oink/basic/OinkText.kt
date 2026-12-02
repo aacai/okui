@@ -17,30 +17,51 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 
+/**
+ * Oink 文本：与组件库 [zhiqiu.applewidgets.kmp.basic.Text] 基础属性对齐，
+ * 差异只在默认样式（[OinkTheme.textStyles]）与默认内容色（[LocalOinkContentColor]）。
+ */
 @Composable
 fun OinkText(
     text: String,
     modifier: Modifier = Modifier,
     color: Color = LocalOinkContentColor.current,
-    style: TextStyle = OinkTheme.textStyles.body,
+    fontSize: TextUnit = TextUnit.Unspecified,
+    fontWeight: FontWeight? = null,
     textAlign: TextAlign? = null,
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true,
     maxLines: Int = Int.MAX_VALUE,
+    minLines: Int = 1,
+    onTextLayout: ((TextLayoutResult) -> Unit)? = null,
+    style: TextStyle = OinkTheme.textStyles.body,
 ) {
+    val merged = style.merge(
+        TextStyle(
+            color = color,
+            fontSize = fontSize,
+            fontWeight = fontWeight,
+            textAlign = textAlign ?: TextAlign.Unspecified,
+        ),
+    )
     BasicText(
         text = text,
         modifier = modifier,
-        style = style.copy(color = color, textAlign = textAlign ?: style.textAlign),
+        style = merged,
         overflow = overflow,
         softWrap = softWrap,
         maxLines = maxLines,
+        minLines = minLines,
+        onTextLayout = onTextLayout,
     )
 }
 

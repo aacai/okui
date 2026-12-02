@@ -34,13 +34,15 @@ fun Stepper(
     valueRange: IntRange = 0..100,
     enabled: Boolean = true,
     showValue: Boolean = true,
+    step: Int = 1,
     colors: StepperColors = StepperDefaults.colors(),
 ) {
     val impl = LocalStepperImpl.current
     if (impl != null) {
-        impl(StepperParams(value, onValueChange, modifier, valueRange, enabled, showValue))
+        impl(StepperParams(value, onValueChange, modifier, valueRange, enabled, showValue, step))
         return
     }
+    val safeStep = step.coerceAtLeast(1)
     val canDec = enabled && value > valueRange.first
     val canInc = enabled && value < valueRange.last
     val styles = AppleWidgetsTheme.componentStyles
@@ -66,7 +68,7 @@ fun Stepper(
                 text = "−",
                 enabled = canDec,
                 colors = colors,
-                onClick = { onValueChange((value - 1).coerceAtLeast(valueRange.first)) },
+                onClick = { onValueChange((value - safeStep).coerceAtLeast(valueRange.first)) },
             )
             Box(
                 Modifier
@@ -78,7 +80,7 @@ fun Stepper(
                 text = "+",
                 enabled = canInc,
                 colors = colors,
-                onClick = { onValueChange((value + 1).coerceAtMost(valueRange.last)) },
+                onClick = { onValueChange((value + safeStep).coerceAtMost(valueRange.last)) },
             )
         }
     }
@@ -136,6 +138,7 @@ data class StepperParams(
     val valueRange: IntRange,
     val enabled: Boolean,
     val showValue: Boolean,
+    val step: Int,
 )
 
 /** 主题可替换的步进器实现；null 表示使用组件库默认实现。 */

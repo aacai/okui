@@ -26,7 +26,9 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
@@ -52,6 +54,10 @@ fun TextField(
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     visualTransformation: VisualTransformation = VisualTransformation.None,
+    shape: Shape? = null,
+    colors: TextFieldColors = TextFieldDefaults.colors(),
+    interactionSource: MutableInteractionSource? = null,
+    onTextLayout: ((TextLayoutResult) -> Unit)? = null,
 ) {
     val impl = LocalTextFieldImpl.current
     if (impl != null) {
@@ -70,17 +76,22 @@ fun TextField(
                 keyboardOptions = keyboardOptions,
                 keyboardActions = keyboardActions,
                 visualTransformation = visualTransformation,
+                shape = shape,
+                colors = colors,
+                interactionSource = interactionSource,
+                onTextLayout = onTextLayout,
             ),
         )
         return
     }
-    val colors = AppleWidgetsTheme.colorScheme
-    val mergedStyle = textStyle.copy(color = if (enabled) colors.label else colors.tertiaryLabel)
+    @Suppress("NAME_SHADOWING")
+    val interactionSource = interactionSource ?: remember { MutableInteractionSource() }
+    val mergedStyle = textStyle.copy(color = colors.textColor(enabled))
     val containerModifier = when (style) {
         TextFieldStyle.Plain -> Modifier
         TextFieldStyle.Rounded -> Modifier
-            .clip(AppleWidgetsTheme.componentStyles.controlShape)
-            .background(colors.tertiaryFill)
+            .clip(shape ?: AppleWidgetsTheme.componentStyles.controlShape)
+            .background(colors.containerColor)
             .padding(TextFieldDefaults.ContentPadding)
     }
 
@@ -98,7 +109,9 @@ fun TextField(
         keyboardActions = keyboardActions,
         singleLine = singleLine,
         visualTransformation = visualTransformation,
-        cursorBrush = SolidColor(colors.accent),
+        interactionSource = interactionSource,
+        onTextLayout = onTextLayout ?: {},
+        cursorBrush = SolidColor(colors.cursorColor),
         decorationBox = { inner ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
@@ -106,13 +119,13 @@ fun TextField(
                         Text(
                             text = placeholder,
                             style = textStyle,
-                            color = colors.placeholderText,
+                            color = colors.placeholderColor,
                         )
                     }
                     inner()
                 }
                 if (showClear && value.isNotEmpty()) {
-                    ClearButton(onClick = { onValueChange("") }, tint = colors.placeholderText)
+                    ClearButton(onClick = { onValueChange("") }, tint = colors.placeholderColor)
                 }
             }
         },
@@ -150,6 +163,26 @@ internal fun ClearButton(
 
 object TextFieldDefaults {
     val ContentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
+
+    @Composable
+    fun colors(
+        containerColor: Color = AppleWidgetsTheme.colorScheme.tertiaryFill,
+        textColor: Color = AppleWidgetsTheme.colorScheme.label,
+        disabledTextColor: Color = AppleWidgetsTheme.colorScheme.tertiaryLabel,
+        placeholderColor: Color = AppleWidgetsTheme.colorScheme.placeholderText,
+        cursorColor: Color = AppleWidgetsTheme.colorScheme.accent,
+    ): TextFieldColors = TextFieldColors(containerColor, textColor, disabledTextColor, placeholderColor, cursorColor)
+}
+
+@Immutable
+data class TextFieldColors(
+    val containerColor: Color,
+    val textColor: Color,
+    val disabledTextColor: Color,
+    val placeholderColor: Color,
+    val cursorColor: Color,
+) {
+    fun textColor(enabled: Boolean): Color = if (enabled) textColor else disabledTextColor
 }
 
 /** 输入框实现覆盖参数。 */
@@ -168,6 +201,10 @@ data class TextFieldParams(
     val keyboardOptions: KeyboardOptions,
     val keyboardActions: KeyboardActions,
     val visualTransformation: VisualTransformation,
+    val shape: Shape?,
+    val colors: TextFieldColors,
+    val interactionSource: MutableInteractionSource?,
+    val onTextLayout: ((TextLayoutResult) -> Unit)?,
 )
 
 /** 主题可替换的输入框实现；null 表示使用组件库默认实现。 */

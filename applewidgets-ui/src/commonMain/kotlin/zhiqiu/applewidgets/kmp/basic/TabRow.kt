@@ -31,12 +31,13 @@ fun TabRow(
     selectedIndex: Int,
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     style: TabRowStyle = TabRowStyle.Plain,
     colors: TabRowColors = TabRowDefaults.colors(),
 ) {
     val impl = LocalTabRowImpl.current
     if (impl != null) {
-        impl(TabRowParams(tabs, selectedIndex, onSelect, modifier, style, colors))
+        impl(TabRowParams(tabs, selectedIndex, onSelect, modifier, enabled, style, colors))
         return
     }
     val styles = AppleWidgetsTheme.componentStyles
@@ -56,7 +57,7 @@ fun TabRow(
                     modifier = Modifier
                         .weight(1f)
                         .then(contour)
-                        .clickable { onSelect(index) }
+                        .clickable(enabled = enabled) { onSelect(index) }
                         .padding(vertical = 10.dp),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -121,6 +122,7 @@ data class TabRowParams(
     val selectedIndex: Int,
     val onSelect: (Int) -> Unit,
     val modifier: Modifier,
+    val enabled: Boolean,
     val style: TabRowStyle,
     val colors: TabRowColors,
 )

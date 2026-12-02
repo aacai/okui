@@ -9,11 +9,15 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
@@ -32,9 +36,13 @@ fun IconButton(
     enabled: Boolean = true,
     state: ButtonState = ButtonState.Idle,
     size: Dp = IconButtonDefaults.Size,
+    shape: Shape? = null,
+    colors: IconButtonColors = IconButtonDefaults.colors(),
+    interactionSource: MutableInteractionSource? = null,
     content: @Composable () -> Unit,
 ) {
-    val interactionSource = remember { MutableInteractionSource() }
+    @Suppress("NAME_SHADOWING")
+    val interactionSource = interactionSource ?: remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
     val busy = state != ButtonState.Idle
     val scale by animateFloatAsState(
@@ -42,11 +50,7 @@ fun IconButton(
         animationSpec = Motion.bouncy(),
         label = "iconButtonScale",
     )
-    val contentColor = if (enabled) {
-        AppleWidgetsTheme.colorScheme.accent
-    } else {
-        AppleWidgetsTheme.colorScheme.tertiaryLabel
-    }
+    val contentColor = colors.contentColor(enabled)
 
     Box(
         modifier = modifier
@@ -55,7 +59,7 @@ fun IconButton(
                 scaleY = scale
             }
             .size(size)
-            .clip(CircleShape)
+            .clip(shape ?: CircleShape)
             .clickable(
                 interactionSource = interactionSource,
                 indication = null,
@@ -79,4 +83,19 @@ fun IconButton(
 
 object IconButtonDefaults {
     val Size: Dp = 44.dp
+
+    @Composable
+    fun colors(
+        contentColor: Color = AppleWidgetsTheme.colorScheme.accent,
+        disabledContentColor: Color = AppleWidgetsTheme.colorScheme.tertiaryLabel,
+    ): IconButtonColors = IconButtonColors(contentColor, disabledContentColor)
+}
+
+@Immutable
+data class IconButtonColors(
+    val contentColor: Color,
+    val disabledContentColor: Color,
+) {
+    @Stable
+    fun contentColor(enabled: Boolean): Color = if (enabled) contentColor else disabledContentColor
 }

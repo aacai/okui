@@ -22,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import zhiqiu.applewidgets.kmp.theme.AppleWidgetsTheme
@@ -32,21 +33,22 @@ fun SegmentedControl(
     selectedIndex: Int,
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    colors: SegmentedControlColors = SegmentedControlDefaults.colors(),
 ) {
     val impl = LocalSegmentedControlImpl.current
     if (impl != null) {
-        impl(SegmentedControlParams(options, selectedIndex, onSelect, modifier))
+        impl(SegmentedControlParams(options, selectedIndex, onSelect, modifier, enabled, colors))
         return
     }
     require(options.isNotEmpty())
-    val colors = AppleWidgetsTheme.colorScheme
     val styles = AppleWidgetsTheme.componentStyles
     BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
             .height(styles.segmentedControlHeight)
             .clip(styles.segmentedControlShape)
-            .background(colors.tertiaryFill)
+            .background(colors.containerColor)
             .padding(styles.segmentedControlPadding),
     ) {
         val segmentWidth = maxWidth / options.size
@@ -62,13 +64,7 @@ fun SegmentedControl(
                 .fillMaxHeight()
                 .shadow(1.dp, styles.segmentedControlSegmentShape)
                 .clip(styles.segmentedControlSegmentShape)
-                .background(
-                    if (AppleWidgetsTheme.isDark) {
-                        colors.secondaryFill
-                    } else {
-                        colors.systemBackground
-                    },
-                ),
+                .background(colors.selectedContainerColor),
         )
         Row(Modifier.fillMaxSize()) {
             options.forEachIndexed { index, label ->
@@ -76,7 +72,7 @@ fun SegmentedControl(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight()
-                        .clickable { onSelect(index) },
+                        .clickable(enabled = enabled) { onSelect(index) },
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
@@ -88,7 +84,7 @@ fun SegmentedControl(
                                 androidx.compose.ui.text.font.FontWeight.Normal
                             },
                         ),
-                        color = colors.label,
+                        color = if (enabled) colors.contentColor else colors.disabledContentColor,
                         textAlign = TextAlign.Center,
                     )
                 }
@@ -97,6 +93,33 @@ fun SegmentedControl(
     }
 }
 
+object SegmentedControlDefaults {
+    @Composable
+    fun colors(
+        containerColor: Color = AppleWidgetsTheme.colorScheme.tertiaryFill,
+        selectedContainerColor: Color = if (AppleWidgetsTheme.isDark) {
+            AppleWidgetsTheme.colorScheme.secondaryFill
+        } else {
+            AppleWidgetsTheme.colorScheme.systemBackground
+        },
+        contentColor: Color = AppleWidgetsTheme.colorScheme.label,
+        disabledContentColor: Color = AppleWidgetsTheme.colorScheme.tertiaryLabel,
+    ): SegmentedControlColors = SegmentedControlColors(
+        containerColor,
+        selectedContainerColor,
+        contentColor,
+        disabledContentColor,
+    )
+}
+
+@Immutable
+data class SegmentedControlColors(
+    val containerColor: Color,
+    val selectedContainerColor: Color,
+    val contentColor: Color,
+    val disabledContentColor: Color,
+)
+
 /** 分段控件实现覆盖参数。 */
 @Immutable
 data class SegmentedControlParams(
@@ -104,6 +127,8 @@ data class SegmentedControlParams(
     val selectedIndex: Int,
     val onSelect: (Int) -> Unit,
     val modifier: Modifier,
+    val enabled: Boolean,
+    val colors: SegmentedControlColors,
 )
 
 /** 主题可替换的分段控件实现；null 表示使用组件库默认实现。 */

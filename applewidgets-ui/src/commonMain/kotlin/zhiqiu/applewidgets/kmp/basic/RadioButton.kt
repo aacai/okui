@@ -4,6 +4,7 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
@@ -12,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,12 +32,15 @@ fun RadioButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     colors: RadioButtonColors = RadioButtonDefaults.colors(),
+    interactionSource: MutableInteractionSource? = null,
 ) {
     val impl = LocalRadioButtonImpl.current
     if (impl != null) {
-        impl(RadioButtonParams(selected, onClick, modifier, enabled, colors))
+        impl(RadioButtonParams(selected, onClick, modifier, enabled, colors, interactionSource))
         return
     }
+    @Suppress("NAME_SHADOWING")
+    val interactionSource = interactionSource ?: remember { MutableInteractionSource() }
     val currentOnClick by rememberUpdatedState(onClick)
     val haptic = LocalHapticFeedback.current
     val styles = AppleWidgetsTheme.componentStyles
@@ -46,6 +51,7 @@ fun RadioButton(
         Modifier.selectable(
             selected = selected,
             enabled = enabled,
+            interactionSource = interactionSource,
             role = Role.RadioButton,
             onClick = {
                 haptic.performToggleHaptic(on = true)
@@ -119,6 +125,7 @@ data class RadioButtonParams(
     val modifier: Modifier,
     val enabled: Boolean,
     val colors: RadioButtonColors,
+    val interactionSource: MutableInteractionSource?,
 )
 
 /** 主题可替换的单选钮实现；null 表示使用组件库默认实现。 */

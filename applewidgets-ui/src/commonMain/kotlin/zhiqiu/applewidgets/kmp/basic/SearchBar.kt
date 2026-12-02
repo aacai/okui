@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import zhiqiu.applewidgets.kmp.theme.AppleWidgetsTheme
 
@@ -41,8 +42,10 @@ fun SearchBar(
     modifier: Modifier = Modifier,
     placeholder: String = "搜索",
     enabled: Boolean = true,
+    readOnly: Boolean = false,
     colors: SearchBarColors = SearchBarDefaults.colors(),
     shape: Shape? = null,
+    textStyle: TextStyle = AppleWidgetsTheme.textStyles.body,
     showClear: Boolean = true,
     cancelLabel: String? = null,
     onCancel: (() -> Unit)? = null,
@@ -57,9 +60,11 @@ fun SearchBar(
                 modifier = modifier,
                 placeholder = placeholder,
                 enabled = enabled,
+                readOnly = readOnly,
                 showClear = showClear,
                 cancelLabel = cancelLabel,
                 onCancel = onCancel,
+                textStyle = textStyle,
             ),
         )
         return
@@ -76,8 +81,9 @@ fun SearchBar(
             value = value,
             onValueChange = onValueChange,
             enabled = enabled,
+            readOnly = readOnly,
             singleLine = true,
-            textStyle = AppleWidgetsTheme.textStyles.body.copy(color = colors.contentColor),
+            textStyle = textStyle.copy(color = colors.contentColor),
             cursorBrush = SolidColor(AppleWidgetsTheme.colorScheme.accent),
             modifier = Modifier
                 .weight(1f)
@@ -144,9 +150,11 @@ data class SearchBarParams(
     val modifier: Modifier,
     val placeholder: String,
     val enabled: Boolean,
+    val readOnly: Boolean,
     val showClear: Boolean,
     val cancelLabel: String?,
     val onCancel: (() -> Unit)?,
+    val textStyle: TextStyle,
 )
 
 /** 主题可替换的搜索栏实现；null 表示使用组件库默认实现。 */

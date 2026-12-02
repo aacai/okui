@@ -46,6 +46,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 
@@ -58,11 +59,13 @@ fun OinkTextField(
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    readOnly: Boolean = false,
     placeholder: String? = null,
     leadingIcon: ImageVector? = null,
     trailing: (@Composable () -> Unit)? = null,
     showClear: Boolean = false,
     singleLine: Boolean = true,
+    textStyle: TextStyle = OinkTheme.textStyles.body,
     visualTransformation: VisualTransformation = VisualTransformation.None,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
@@ -101,7 +104,8 @@ fun OinkTextField(
             .onFocusChanged { focused = it.isFocused }
             .hoverable(interaction),
         enabled = enabled,
-        textStyle = OinkTheme.textStyles.body.copy(color = colors.text),
+        readOnly = readOnly,
+        textStyle = textStyle.copy(color = colors.text),
         cursorBrush = SolidColor(colors.cursor),
         singleLine = singleLine,
         visualTransformation = visualTransformation,
@@ -130,7 +134,7 @@ fun OinkTextField(
                 }
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                     if (value.isEmpty() && placeholder != null) {
-                        OinkText(text = placeholder, color = colors.placeholder, style = OinkTheme.textStyles.body)
+                        OinkText(text = placeholder, color = colors.placeholder, style = textStyle)
                     }
                     innerTextField()
                 }

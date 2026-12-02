@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import zhiqiu.applewidgets.kmp.theme.AppleWidgetsTheme
@@ -18,13 +17,13 @@ fun Separator(
     modifier: Modifier = Modifier,
     startIndent: Dp = 16.dp,
     color: Color = AppleWidgetsTheme.colorScheme.separator,
+    thickness: Dp = AppleWidgetsTheme.componentStyles.dividerThickness,
 ) {
-    val hairline = with(LocalDensity.current) { 1f.toDp() }
     Box(
         modifier = modifier
             .fillMaxWidth()
             .padding(start = startIndent)
-            .height(hairline)
+            .height(thickness)
             .background(color),
     )
 }

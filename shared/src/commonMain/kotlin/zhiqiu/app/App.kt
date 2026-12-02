@@ -31,6 +31,7 @@ import zhiqiu.app.component.appBarSection
 import zhiqiu.app.component.arrowSection
 import zhiqiu.app.component.badgeSection
 import zhiqiu.app.component.basicComponentSection
+import zhiqiu.app.component.basicPropertiesSection
 import zhiqiu.app.component.bottomSheetSection
 import zhiqiu.app.component.breadcrumbBarSection
 import zhiqiu.app.component.buttonSection
@@ -160,6 +161,7 @@ fun App(
                     searchBarSection()
                     liquidGlassSection()
                     basicComponentSection()
+                    basicPropertiesSection()
                     switchSection()
                     checkboxSection()
                     radioButtonSection()
@@ -208,7 +210,7 @@ fun App(
                     platformOverlaySection()
                     themeSection(
                         state = themeState,
-                        aboutSummary = Greeting().greet(),
+                        aboutSummary = "AppleWidgets · Oink",
                     )
                     item { Spacer(Modifier.height(12.dp)) }
                 }

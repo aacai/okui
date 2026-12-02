@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -41,6 +42,9 @@ fun OinkButton(
     variant: OinkButtonVariant = OinkButtonVariant.Soft,
     size: OinkButtonSize = OinkButtonSize.Md,
     state: OinkButtonState = OinkButtonState.Idle,
+    shape: Shape? = null,
+    minWidth: Dp? = null,
+    minHeight: Dp? = null,
     colors: OinkButtonColors = OinkButtonDefaults.colors(variant),
     interactionSource: MutableInteractionSource? = null,
     insideMargin: PaddingValues? = null,
@@ -52,9 +56,9 @@ fun OinkButton(
         modifier = modifier,
         enabled = enabled,
         state = state.toButtonState(),
-        shape = CircleShape,
-        minWidth = height,
-        minHeight = height,
+        shape = shape ?: CircleShape,
+        minWidth = minWidth ?: height,
+        minHeight = minHeight ?: height,
         colors = colors.toButtonColors(),
         insideMargin = insideMargin ?: PaddingValues(horizontal = height * 0.48f),
         interactionSource = interactionSource,
@@ -71,6 +75,9 @@ fun OinkButton(
     variant: OinkButtonVariant = OinkButtonVariant.Soft,
     size: OinkButtonSize = OinkButtonSize.Md,
     state: OinkButtonState = OinkButtonState.Idle,
+    shape: Shape? = null,
+    minWidth: Dp? = null,
+    minHeight: Dp? = null,
     leadingIcon: ImageVector? = null,
 ) {
     val fontSize = when (size) {
@@ -79,7 +86,17 @@ fun OinkButton(
         OinkButtonSize.Lg -> 16
     }
     val iconSize = if (size == OinkButtonSize.Sm) 16.dp else 18.dp
-    OinkButton(onClick, modifier, enabled, variant, size, state) {
+    OinkButton(
+        onClick = onClick,
+        modifier = modifier,
+        enabled = enabled,
+        variant = variant,
+        size = size,
+        state = state,
+        shape = shape,
+        minWidth = minWidth,
+        minHeight = minHeight,
+    ) {
         if (leadingIcon != null) {
             OinkIcon(leadingIcon, null, tint = OinkButtonDefaults.colors(variant).content, size = iconSize)
         }

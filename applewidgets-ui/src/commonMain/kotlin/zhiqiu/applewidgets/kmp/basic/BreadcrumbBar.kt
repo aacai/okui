@@ -1,6 +1,6 @@
 package zhiqiu.applewidgets.kmp.basic
 
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,6 +18,7 @@ fun BreadcrumbBar(
     items: List<String>,
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    onLongClick: ((Int) -> Unit)? = null,
 ) {
     Row(
         modifier = modifier
@@ -37,7 +38,12 @@ fun BreadcrumbBar(
                 } else {
                     AppleWidgetsTheme.colorScheme.accent
                 },
-                modifier = Modifier.clickable(enabled = !isLast) { onSelect(index) },
+                modifier =
+                    Modifier.combinedClickable(
+                        enabled = true,
+                        onClick = { if (!isLast) onSelect(index) },
+                        onLongClick = onLongClick?.let { cb -> { cb(index) } },
+                    ),
             )
             if (!isLast) {
                 Text(

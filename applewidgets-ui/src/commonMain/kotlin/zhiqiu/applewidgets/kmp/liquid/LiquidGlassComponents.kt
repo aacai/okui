@@ -116,77 +116,57 @@ fun LiquidGlassToolbar(
     }
 }
 
+/**
+ * iOS 26/27 风格悬浮玻璃底栏，基于 Kyant0/AndroidLiquidGlass kmp 官方 LiquidBottomTabs：
+ * 拖拽吸附、惯性形变、跟随高光、真折射玻璃。
+ *
+ * 需在 [LiquidGlassScene] 内使用（或显式传 [backdrop]），否则无采样背景。
+ */
 @Composable
 fun LiquidGlassNavigationBar(
     tabs: List<TabItem>,
     selectedIndex: Int,
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    backdrop: com.kyant.backdrop.Backdrop? = LocalLiquidBackdrop.current,
+    isLightTheme: Boolean = true,
 ) {
+    if (backdrop == null) return
+    val scale = LocalLiquidBottomTabScale.current
     Box(
         modifier = modifier
             .fillMaxWidth()
             .safeNavigationBarsPadding()
             .padding(horizontal = 16.dp, vertical = 10.dp),
     ) {
-        LiquidGlassPill(
-            modifier = Modifier.fillMaxWidth(),
-            tone = LiquidGlassTone.Regular,
+        LiquidBottomTabs(
+            selectedTabIndex = { selectedIndex },
+            onTabSelected = onSelect,
+            backdrop = backdrop,
+            tabsCount = tabs.size,
+            isLightTheme = isLightTheme,
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 6.dp, vertical = 6.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                tabs.forEachIndexed { index, tab ->
-                    val selected = index == selectedIndex
-                    val tint = if (selected) {
-                        AppleWidgetsTheme.colorScheme.accent
-                    } else {
-                        AppleWidgetsTheme.colorScheme.secondaryLabel
-                    }
-                    Row(
-                        modifier = Modifier
-                            .weight(1f)
-                            .selectable(
-                                selected = selected,
-                                onClick = { onSelect(index) },
-                                role = Role.Tab,
-                            )
-                            .padding(vertical = 8.dp),
-                        horizontalArrangement = Arrangement.Center,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        // selected capsule
-                        if (selected) {
-                            LiquidGlass(
-                                modifier = Modifier.padding(horizontal = 4.dp),
-                                style = LiquidGlassDefaults.style(
-                                    tone = LiquidGlassTone.Thin,
-                                    cornerRadius = 18.dp,
-                                ),
-                            ) {
-                                Row(
-                                    Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    Text(tab.icon, color = tint, style = AppleWidgetsTheme.textStyles.callout)
-                                    Text(tab.title, color = tint, style = AppleWidgetsTheme.textStyles.caption1)
-                                }
-                            }
-                        } else {
-                            Row(
-                                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Text(tab.icon, color = tint, style = AppleWidgetsTheme.textStyles.callout)
-                                Text(tab.title, color = tint, style = AppleWidgetsTheme.textStyles.caption1)
-                            }
+            tabs.forEachIndexed { index, tab ->
+                val selected = index == selectedIndex
+                val tint = if (selected) {
+                    AppleWidgetsTheme.colorScheme.accent
+                } else {
+                    AppleWidgetsTheme.colorScheme.secondaryLabel
+                }
+                Row(
+                    modifier = Modifier
+                        .weight(1f)
+                        .graphicsLayer {
+                            val s = scale()
+                            scaleX = s
+                            scaleY = s
                         }
-                    }
+                        .padding(vertical = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(tab.icon, color = tint, style = AppleWidgetsTheme.textStyles.callout)
+                    Text(tab.title, color = tint, style = AppleWidgetsTheme.textStyles.caption1)
                 }
             }
         }

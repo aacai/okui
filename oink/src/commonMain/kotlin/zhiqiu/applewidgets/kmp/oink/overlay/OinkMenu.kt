@@ -19,11 +19,13 @@ import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -63,7 +65,9 @@ fun OinkMenu(
                     alpha = enter.value
                     transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0.5f, 0f)
                 }
-                .widthIn(min = OinkMenuDefaults.MinWidth)
+                .widthIn(min = OinkMenuDefaults.MinWidth, max = OinkMenuDefaults.MaxWidth)
+                // Measure the content before full-width menu rows take the available space.
+                .width(IntrinsicSize.Max)
                 .clip(OinkShape(OinkMenuDefaults.CornerRadius))
                 .background(colors.container)
                 .border(OinkMetrics.Hairline, colors.border, OinkShape(OinkMenuDefaults.CornerRadius))
@@ -171,6 +175,7 @@ fun OinkMenuLabel(
 
 object OinkMenuDefaults {
     val MinWidth = 180.dp
+    val MaxWidth = 320.dp
     val CornerRadius = 18.dp
     val Padding = 6.dp
 

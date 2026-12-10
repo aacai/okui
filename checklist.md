@@ -318,6 +318,7 @@
 
 | 时间 | 命令 | 结果 |
 |---|---|---|
+| 2026-12-10 | `OinkMenu` 内容宽度测量 | 默认按内容收宽，范围 180–320 dp。JVM、iOS arm64 编译和 Android 打包通过。Android 模拟器确认首页短菜单从满宽收至约 180 dp，设置项可正常打开。 |
 | 2026-12-02（盘点时） | JVM 三模块 + iOS arm64 两模块编译 | BUILD SUCCESSFUL；oink 2 条 warning |
 | 2026-12-02（第一批落地后） | `./gradlew :applewidgets-ui:compileKotlinJvm :oink:compileKotlinJvm :shared:compileKotlinJvm --console=plain` | BUILD SUCCESSFUL；0 warning |
 | 2026-12-02（第一批落地后） | `./gradlew :applewidgets-ui:compileKotlinIosArm64 :oink:compileKotlinIosArm64 --console=plain` | BUILD SUCCESSFUL；0 warning |

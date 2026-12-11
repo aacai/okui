@@ -19,6 +19,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -117,18 +119,22 @@ fun OinkIconButton(
     enabled: Boolean = true,
     variant: OinkButtonVariant = OinkButtonVariant.Ghost,
     size: OinkButtonSize = OinkButtonSize.Md,
+    state: OinkButtonState = OinkButtonState.Idle,
 ) {
     OinkButton(
         onClick = onClick,
-        modifier = modifier,
+        modifier = if (contentDescription == null) modifier else modifier.semantics {
+            this.contentDescription = contentDescription
+        },
         enabled = enabled,
         variant = variant,
         size = size,
+        state = state,
         insideMargin = PaddingValues(0.dp),
     ) {
         OinkIcon(
             icon,
-            contentDescription,
+            contentDescription = null,
             tint = OinkButtonDefaults.colors(variant).content,
             size = if (size == OinkButtonSize.Sm) 16.dp else 18.dp,
         )
@@ -165,7 +171,7 @@ private val OinkButtonSize.height: Dp
         OinkButtonSize.Lg -> OinkMetrics.HeightLg
     }
 
-private fun OinkButtonState.toButtonState(): ButtonState = when (this) {
+internal fun OinkButtonState.toButtonState(): ButtonState = when (this) {
     OinkButtonState.Idle -> ButtonState.Idle
     OinkButtonState.Loading -> ButtonState.Loading
     OinkButtonState.Success -> ButtonState.Success

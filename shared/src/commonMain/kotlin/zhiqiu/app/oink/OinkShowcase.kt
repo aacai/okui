@@ -44,11 +44,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
+import zhiqiu.app.component.PaginationDemo
+import zhiqiu.app.component.SplitButtonDemo
+import zhiqiu.app.component.StepIndicatorDemo
 
 private val sections = listOf(
     "Buttons", "Toggles", "Sliders", "Segments", "Inputs",
     "Badges", "Cards", "Progress", "People", "Accordion",
-    "Feedback", "Loaders", "Overlays", "Layout", "Forms", "Data", "Overlays+", "Primitives",
+    "Feedback", "Loaders", "Overlays", "Layout", "Forms", "Data", "Overlays+", "Primitives", "Workflow",
 )
 
 /**
@@ -110,6 +113,12 @@ fun OinkShowcase(
                             item(key = "data") { DataSection() }
                             item(key = "overlaysExtra") { OverlaysExtraSection() }
                             item(key = "primitives") { PrimitivesSection() }
+                            item(key = "workflow") {
+                                SectionHeader("Navigation and actions", "Workflow controls", "Pagination, step indicator, and split button.")
+                                PaginationDemo()
+                                StepIndicatorDemo()
+                                SplitButtonDemo()
+                            }
                         }
                         OinkVerticalScrollbar(
                             state = listState,

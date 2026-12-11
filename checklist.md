@@ -434,3 +434,11 @@
 - 2026-12-02 验收：JVM 三模块 + iOS arm64 两模块编译通过，24 个测试通过，0 warning；IDE lint 0 error / 0 warning。
 - 新增 `BasicPropertiesSection` 演示 `IconButton`/`Slider`/`ProgressView`/`Card`/`Badge`/`Separator`/`Stepper`/`Checkbox`/`TabRow` 的新属性。
 - 边界：所有新属性都已进入对应 `XxxParams`，`OinkOverrides.kt` 已同步；但 Oink 自有实现尚未消费全部新属性（如 `colors`/`steps`），这部分随“Oink 薄委托收敛”继续处理。组件库 API 层不再缺基础属性。
+
+## 2026-12-11 通用控件补齐
+
+- [已完成] `basic/Pagination.kt` 提供有限页码窗口和首尾导航。
+- [已完成] `basic/StepIndicator.kt` 提供多步任务的进度和当前步骤展示。
+- [已完成] `basic/SplitButton.kt` 组合主操作与辅助操作，复用按钮的加载和禁用行为。
+
+- [已完成] 注册基础 Gallery 和 Oink Workflow 示例。通过 JVM 28 项测试及 iOS arm64 编译，目视核对桌面浅色、深色和禁用态。

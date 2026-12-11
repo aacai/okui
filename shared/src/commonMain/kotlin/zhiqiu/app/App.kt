@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import zhiqiu.app.component.appBarSection
+import zhiqiu.app.component.workflowControlsSections
 import zhiqiu.app.component.arrowSection
 import zhiqiu.app.component.badgeSection
 import zhiqiu.app.component.basicComponentSection
@@ -166,6 +167,7 @@ fun App(
                     checkboxSection()
                     radioButtonSection()
                     buttonSection()
+                    workflowControlsSections()
                     tabRowSection()
                     floatingNavigationBarSection()
                     appBarSection()

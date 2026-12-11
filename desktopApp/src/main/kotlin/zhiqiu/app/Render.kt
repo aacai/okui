@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import zhiqiu.app.oink.OinkShowcase
 import zhiqiu.app.component.themeSection
+import zhiqiu.app.component.workflowControlsSections
 import java.io.File
 
 private val outDir = File("/tmp/oink-render").apply { mkdirs() }
@@ -83,6 +84,19 @@ fun main() {
 
     snap("components2-light", 1520, 2600) { OinkTheme(darkTheme = false, accent = OinkAccent.Pink) { ComponentBoard2() } }
     snap("components2-dark", 1520, 2600) { OinkTheme(darkTheme = true, accent = OinkAccent.Violet) { ComponentBoard2() } }
+
+    for (dark in listOf(false, true)) {
+        val variant = if (dark) "dark" else "light"
+        snap("workflow-$variant", 1200, 1280) {
+            OinkTheme(darkTheme = dark) {
+                androidx.compose.foundation.lazy.LazyColumn(
+                    modifier = Modifier.fillMaxSize().background(OinkTheme.colors.bg).padding(16.dp),
+                ) {
+                    workflowControlsSections()
+                }
+            }
+        }
+    }
 
     snap("icons-light", 1600, 800) { OinkTheme(darkTheme = false) { IconSheet() } }
 
